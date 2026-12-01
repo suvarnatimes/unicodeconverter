@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release tag version (e.g. v1.0.0)'
+        description: 'Release tag version (e.g. v1.1.0)'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.0'
 
 permissions:
   contents: write
@@ -93,17 +93,20 @@ jobs:
           npx cap telemetry off
           [ -d android ] || npx cap add android
           npx cap sync android
+          for dir in res-icons/mipmap-*; do
+            cp "$dir"/*.png "android/app/src/main/res/$(basename "$dir")/"
+          done
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../Telugu-Anu-Converter-Android.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../../AltarVision-Telugu-Anu-Converter-Android.apk
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
           if-no-files-found: error
-          path: Telugu-Anu-Converter-Android.apk
+          path: AltarVision-Telugu-Anu-Converter-Android.apk
 
   build-web:
     name: Package Web / PWA
@@ -115,14 +118,14 @@ jobs:
       - name: Zip Web App
         run: |
           cd web
-          zip -r ../Telugu-Anu-Converter-Web-PWA.zip .
+          zip -r ../AltarVision-Telugu-Anu-Converter-Web-PWA.zip .
 
       - name: Upload Web ZIP
         uses: actions/upload-artifact@v4
         with:
           name: web-pwa
           if-no-files-found: error
-          path: Telugu-Anu-Converter-Web-PWA.zip
+          path: AltarVision-Telugu-Anu-Converter-Web-PWA.zip
 
   publish-release:
     name: Publish GitHub Release
@@ -151,16 +154,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.TAG }}
-          name: "Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
+          name: "AltarVision Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
           generate_release_notes: true
           body: |
+            Built by **AltarVision**
+
             ### Download & Install for Your Device
-            - **Android:** `Telugu-Anu-Converter-Android.apk` (Direct APK install)
-            - **Windows Installer:** `Telugu-Anu-Converter-Windows-Setup-x64.exe`
-            - **Windows Portable:** `Telugu-Anu-Converter-Windows-Portable-x64.exe`
-            - **macOS (Apple Silicon):** `Telugu-Anu-Converter-macOS-arm64.dmg`
-            - **macOS (Intel):** `Telugu-Anu-Converter-macOS-x64.dmg`
-            - **Linux (AppImage):** `Telugu-Anu-Converter-Linux-x86_64.AppImage`
-            - **Linux (Debian / Ubuntu):** `Telugu-Anu-Converter-Linux-amd64.deb`
-            - **Web / PWA (Offline / iOS Add to Home Screen):** `Telugu-Anu-Converter-Web-PWA.zip`
+            - **Android:** `AltarVision-Telugu-Anu-Converter-Android.apk` (Direct APK install)
+            - **Windows Installer:** `AltarVision-Telugu-Anu-Converter-Windows-Setup-x64.exe`
+            - **Windows Portable:** `AltarVision-Telugu-Anu-Converter-Windows-Portable-x64.exe`
+            - **macOS (Apple Silicon):** `AltarVision-Telugu-Anu-Converter-macOS-arm64.dmg`
+            - **macOS (Intel):** `AltarVision-Telugu-Anu-Converter-macOS-x64.dmg`
+            - **Linux (AppImage):** `AltarVision-Telugu-Anu-Converter-Linux-x86_64.AppImage`
+            - **Linux (Debian / Ubuntu):** `AltarVision-Telugu-Anu-Converter-Linux-amd64.deb`
+            - **Web / PWA (Offline / iOS Add to Home Screen):** `AltarVision-Telugu-Anu-Converter-Web-PWA.zip`
           files: release-assets/*

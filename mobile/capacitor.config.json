@@ -1,6 +1,6 @@
 {
-  "appId": "com.telugu.anuconverter",
-  "appName": "Telugu Anu Converter",
+  "appId": "com.altarvision.teluguanuconverter",
+  "appName": "AltarVision Anu Converter",
   "webDir": "../web",
   "android": {
     "allowMixedContent": false

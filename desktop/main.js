@@ -3,12 +3,15 @@ const path = require('path');
 const fs = require('fs');
 
 function createWindow() {
+  const bundledIcon = path.join(__dirname, 'www', 'icon-512.png');
+  const devIcon = path.join(__dirname, '..', 'web', 'icon-512.png');
   const win = new BrowserWindow({
     width: 1200,
     height: 820,
     minWidth: 380,
     minHeight: 600,
-    title: 'Telugu Unicode to NonUnicode Converter',
+    title: 'AltarVision — Telugu Unicode to NonUnicode Converter',
+    icon: fs.existsSync(bundledIcon) ? bundledIcon : devIcon,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false

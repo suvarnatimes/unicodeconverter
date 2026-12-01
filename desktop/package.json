@@ -1,8 +1,8 @@
 {
   "name": "telugu-anu-converter-desktop",
-  "version": "1.0.0",
-  "description": "Telugu Unicode to NonUnicode (Anu 7 / Anu 6 / Legacy) Desktop App",
-  "author": "suvarna raju <arjillisuvarnaraju@gmail.com>",
+  "version": "1.1.0",
+  "description": "AltarVision Telugu Unicode to NonUnicode (Anu 7 / Anu 6 / Legacy) Desktop App",
+  "author": "AltarVision <support@altarvision.app>",
   "homepage": "https://github.com/suvarnatimes/unicodeconverter",
   "main": "main.js",
   "scripts": {
@@ -10,8 +10,9 @@
     "build": "electron-builder --publish never"
   },
   "build": {
-    "appId": "com.telugu.anuconverter",
-    "productName": "Telugu Anu Converter",
+    "appId": "com.altarvision.teluguanuconverter",
+    "productName": "AltarVision Telugu Anu Converter",
+    "icon": "www/icon-512.png",
     "files": [
       "main.js",
       "www/**/*"
@@ -29,10 +30,10 @@
       ]
     },
     "nsis": {
-      "artifactName": "Telugu-Anu-Converter-Windows-Setup-${arch}.${ext}"
+      "artifactName": "AltarVision-Telugu-Anu-Converter-Windows-Setup-${arch}.${ext}"
     },
     "portable": {
-      "artifactName": "Telugu-Anu-Converter-Windows-Portable-${arch}.${ext}"
+      "artifactName": "AltarVision-Telugu-Anu-Converter-Windows-Portable-${arch}.${ext}"
     },
     "mac": {
       "target": [
@@ -41,7 +42,7 @@
           "arch": ["arm64", "x64"]
         }
       ],
-      "artifactName": "Telugu-Anu-Converter-macOS-${arch}.${ext}"
+      "artifactName": "AltarVision-Telugu-Anu-Converter-macOS-${arch}.${ext}"
     },
     "linux": {
       "target": [
@@ -49,7 +50,7 @@
         "deb"
       ],
       "category": "Utility",
-      "artifactName": "Telugu-Anu-Converter-Linux-${arch}.${ext}"
+      "artifactName": "AltarVision-Telugu-Anu-Converter-Linux-${arch}.${ext}"
     }
   },
   "devDependencies": {
