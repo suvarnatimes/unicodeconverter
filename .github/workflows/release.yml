@@ -34,11 +34,14 @@ jobs:
       - name: Prepare web assets for Electron
         shell: bash
         run: |
+          rm -rf desktop/www
           mkdir -p desktop/www
           cp -r web/* desktop/www/
 
       - name: Install & Build Desktop App
         working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npm install
           npm run build
@@ -47,6 +50,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os }}
+          if-no-files-found: error
           path: |
             desktop/dist/*.exe
             desktop/dist/*.dmg
@@ -72,23 +76,35 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          ANDROID_SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=${ANDROID_SDK_DIR}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_DIR}" >> "$GITHUB_ENV"
+          SDKM=$(find "${ANDROID_SDK_DIR}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n1)
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Generate Android Project & Build APK
         working-directory: mobile
+        env:
+          CI: true
         run: |
           npm install
-          npx cap add android
+          npx cap telemetry off
+          [ -d android ] || npx cap add android
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../../Telugu-Anu-Converter-Android.apk
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
+          if-no-files-found: error
           path: Telugu-Anu-Converter-Android.apk
 
   build-web:
@@ -107,6 +123,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: web-pwa
+          if-no-files-found: error
           path: Telugu-Anu-Converter-Web-PWA.zip
 
   publish-release:
@@ -119,6 +136,9 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
+
+      - name: List Release Assets
+        run: ls -lh release-assets
 
       - name: Determine Release Tag
         id: tag
@@ -136,10 +156,13 @@ jobs:
           name: "Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
           generate_release_notes: true
           body: |
-            ### Download for Your Device
-            - **Android:** `Telugu-Anu-Converter-Android.apk`
-            - **Windows:** `Telugu-Anu-Converter-Windows-*.exe`
-            - **macOS:** `Telugu-Anu-Converter-macOS-*.dmg`
-            - **Linux:** `Telugu-Anu-Converter-Linux-*.AppImage` / `.deb`
-            - **Web / PWA:** `Telugu-Anu-Converter-Web-PWA.zip`
+            ### Download & Install for Your Device
+            - **Android:** `Telugu-Anu-Converter-Android.apk` (Direct APK install)
+            - **Windows Installer:** `Telugu-Anu-Converter-Windows-Setup-x64.exe`
+            - **Windows Portable:** `Telugu-Anu-Converter-Windows-Portable-x64.exe`
+            - **macOS (Apple Silicon):** `Telugu-Anu-Converter-macOS-arm64.dmg`
+            - **macOS (Intel):** `Telugu-Anu-Converter-macOS-x64.dmg`
+            - **Linux (AppImage):** `Telugu-Anu-Converter-Linux-x86_64.AppImage`
+            - **Linux (Debian / Ubuntu):** `Telugu-Anu-Converter-Linux-amd64.deb`
+            - **Web / PWA (Offline / iOS Add to Home Screen):** `Telugu-Anu-Converter-Web-PWA.zip`
           files: release-assets/*

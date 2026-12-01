@@ -3,4 +3,7 @@ desktop/dist/
 desktop/www/
 mobile/android/
 mobile/ios/
+*.apk
+*.zip
 .DS_Store
+.kilo/

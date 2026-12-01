@@ -9,13 +9,13 @@ Convert Telugu Unicode text into **Anu 7**, **Anu 6**, **Modern PUA (`U+F0xx`)**
    *(Or push a git tag like `git tag v1.0.0 && git push origin v1.0.0`.)*
 3. GitHub Actions will automatically build and publish a **Release** on your repository's **Releases** page with one-click downloads for:
    - **Android:** `.apk`
-   - **Windows:** `.exe` (Installer & Portable)
+   - **Windows:** `Telugu-Anu-Converter-Windows-Setup-x64.exe` (Installer) & `Telugu-Anu-Converter-Windows-Portable-x64.exe` (Portable)
    - **macOS:** `.dmg`
    - **Linux:** `.AppImage` & `.deb`
    - **Web / PWA:** `.zip`
 
 ## Folder Structure
-- `web/` — Self-contained web app & installable PWA (`index.html`, `manifest.json`, `sw.js`)
+- `web/` — Self-contained offline web app & installable PWA (`index.html`, `styles.css`, `manifest.json`, `sw.js`)
 - `desktop/` — Electron desktop app (`main.js`, `package.json`)
 - `mobile/` — Capacitor Android/iOS project (`capacitor.config.json`, `package.json`)
 - `.github/workflows/release.yml` — Automated multi-platform GitHub Release builder

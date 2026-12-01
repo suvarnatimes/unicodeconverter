@@ -2,5 +2,7 @@
   "appId": "com.telugu.anuconverter",
   "appName": "Telugu Anu Converter",
   "webDir": "../web",
-  "bundledWebRuntime": false
+  "android": {
+    "allowMixedContent": false
+  }
 }

@@ -2,6 +2,8 @@
   "name": "telugu-anu-converter-desktop",
   "version": "1.0.0",
   "description": "Telugu Unicode to NonUnicode (Anu 7 / Anu 6 / Legacy) Desktop App",
+  "author": "suvarna raju <arjillisuvarnaraju@gmail.com>",
+  "homepage": "https://github.com/suvarnatimes/unicodeconverter",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -16,14 +18,28 @@
     ],
     "win": {
       "target": [
-        "nsis",
-        "portable"
-      ],
-      "artifactName": "Telugu-Anu-Converter-Windows-${arch}.${ext}"
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Telugu-Anu-Converter-Windows-Setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Telugu-Anu-Converter-Windows-Portable-${arch}.${ext}"
     },
     "mac": {
       "target": [
-        "dmg"
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
       ],
       "artifactName": "Telugu-Anu-Converter-macOS-${arch}.${ext}"
     },
@@ -32,6 +48,7 @@
         "AppImage",
         "deb"
       ],
+      "category": "Utility",
       "artifactName": "Telugu-Anu-Converter-Linux-${arch}.${ext}"
     }
   },
