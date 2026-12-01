@@ -83,8 +83,6 @@ jobs:
           SDKM=$(find "${ANDROID_SDK_DIR}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n1)
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
           "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-        with:
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Generate Android Project & Build APK
         working-directory: mobile
