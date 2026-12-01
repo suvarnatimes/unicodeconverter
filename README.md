@@ -1,6 +1,6 @@
 # AltarVision Telugu Unicode to NonUnicode Converter (Anu 7 / Anu 6 / Legacy)
 
-Built by **AltarVision** — Convert Telugu Unicode text into **Anu 7**, **Anu 6**, **Modern PUA (`U+F0xx`)**, and **Legacy Windows-1252** formats for Photoshop, Premiere Pro, CorelDRAW, PageMaker, and Word.
+Built by **AltarVision** • Developed by **Suvarna Raju Arjilli** — Convert Telugu Unicode text into **Anu 7**, **Anu 6**, **Modern PUA (`U+F0xx`)**, and **Legacy Windows-1252** formats for Photoshop, Premiere Pro, CorelDRAW, PageMaker, and Word.
 
 ## Automatic GitHub Releases (APK, EXE, DMG, AppImage)
 

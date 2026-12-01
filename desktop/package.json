@@ -2,7 +2,7 @@
   "name": "telugu-anu-converter-desktop",
   "version": "1.1.0",
   "description": "AltarVision Telugu Unicode to NonUnicode (Anu 7 / Anu 6 / Legacy) Desktop App",
-  "author": "AltarVision <support@altarvision.app>",
+  "author": "Suvarna Raju Arjilli (AltarVision) <support@altarvision.app>",
   "homepage": "https://github.com/suvarnatimes/unicodeconverter",
   "main": "main.js",
   "scripts": {

@@ -157,7 +157,7 @@ jobs:
           name: "AltarVision Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
           generate_release_notes: true
           body: |
-            Built by **AltarVision**
+            Built by **AltarVision** • Developed by **Suvarna Raju Arjilli**
 
             ### Download & Install for Your Device
             - **Android:** `AltarVision-Telugu-Anu-Converter-Android.apk` (Direct APK install)

@@ -2,7 +2,7 @@
   "name": "telugu-anu-converter-mobile",
   "version": "1.1.0",
   "description": "AltarVision Telugu Unicode to NonUnicode Mobile App (Android & iOS)",
-  "author": "AltarVision",
+  "author": "Suvarna Raju Arjilli (AltarVision)",
   "scripts": {
     "init-android": "npx cap add android && npx cap sync android",
     "init-ios": "npx cap add ios && npx cap sync ios"
