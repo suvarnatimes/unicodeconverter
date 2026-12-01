@@ -1,0 +1,6 @@
+{
+  "appId": "com.telugu.anuconverter",
+  "appName": "Telugu Anu Converter",
+  "webDir": "../web",
+  "bundledWebRuntime": false
+}

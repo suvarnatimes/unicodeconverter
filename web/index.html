@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Unicode to NonUnicode Converter — Telugu Anu &amp; Legacy DTP</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            telugu: ['"Noto Sans Telugu"', 'Gautami', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-telugu { font-family: 'Noto Sans Telugu', 'Gautami', sans-serif; }
+    .output-box {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .badge-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl btn-accent flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+          అ
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Unicode to NonUnicode</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Telugu Unicode → Anu / Legacy DTP Converter</p>
+        </div>
+      </div>
+
+      <!-- View Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+        <button id="tabConverter" data-view="converter" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
+          Converter
+        </button>
+        <button id="tabMapping" data-view="mapping" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+          Mapping Table
+        </button>
+        <button id="tabGuide" data-view="guide" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+          How to Use
+        </button>
+      </nav>
+
+      <!-- Color Theme & Dark Mode -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Theme</span>
+          <button data-accent="#4f46e5" type="button" title="Indigo" class="accent-dot w-4 h-4 rounded-full bg-indigo-600 ring-2 ring-offset-1 ring-indigo-600"></button>
+          <button data-accent="#0d9488" type="button" title="Teal" class="accent-dot w-4 h-4 rounded-full bg-teal-600"></button>
+          <button data-accent="#e11d48" type="button" title="Rose" class="accent-dot w-4 h-4 rounded-full bg-rose-600"></button>
+          <button data-accent="#d97706" type="button" title="Amber" class="accent-dot w-4 h-4 rounded-full bg-amber-600"></button>
+          <input id="customColorPicker" type="color" value="#4f46e5" title="Custom Color" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0" />
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile View Tabs -->
+    <div class="md:hidden flex items-center gap-1 px-4 pb-2">
+      <button data-view="converter" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Converter</button>
+      <button data-view="mapping" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">Mapping</button>
+      <button data-view="guide" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">Guide</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24 sm:pb-6 space-y-6">
+    <!-- VIEW 1: CONVERTER -->
+    <div id="viewConverter" class="space-y-6">
+      <!-- Quick Helper Toolbar -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleBibleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium badge-accent border border-indigo-200/70 dark:border-indigo-800/70 hover:opacity-90 transition">
+              <span>📖</span>
+              <span>Load Telugu Bible Verse</span>
+            </button>
+            <button id="toggleEventBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">
+              <span>📅</span>
+              <span>Insert Event Date &amp; Time</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium">
+              <input id="srtModeCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>SRT format (subtitle)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Bible Verse Helper Panel -->
+        <div id="biblePanel" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-200">Load Telugu Bible Verse</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Built-in Telugu Bible verse library</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label for="bibleBook" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Book</label>
+              <select id="bibleBook" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div>
+              <label for="bibleChapter" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Chapter</label>
+              <select id="bibleChapter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div>
+              <label for="bibleFromVerse" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">From Verse</label>
+              <select id="bibleFromVerse" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div>
+              <label for="bibleToVerse" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">To Verse (optional)</label>
+              <select id="bibleToVerse" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div class="flex items-end">
+              <button id="loadBibleBtn" type="button" class="w-full px-4 py-2 rounded-xl btn-accent text-sm font-medium transition shadow-sm">
+                Load &amp; Copy Verse
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Date & Time Helper Panel -->
+        <div id="eventPanel" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-200">Insert Telugu Event Date &amp; Time</h2>
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+              <input id="eventLongForm" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" checked />
+              <span>Long Form (తెలుగు నెల &amp; వారం)</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="eventDate" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Date</label>
+              <input id="eventDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="eventTime" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Time (opt)</label>
+              <input id="eventTime" type="time" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="eventSuffix" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Suffix (opt)</label>
+              <select id="eventSuffix" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">None</option>
+                <option value="కు">కు</option>
+                <option value="న">న</option>
+                <option value="నుండి">నుండి</option>
+                <option value="వరకు">వరకు</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="insertTimeBtn" type="button" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-sm font-medium transition">
+                Insert Time
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="eventToDate" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">To Date (opt)</label>
+              <input id="eventToDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="eventToTime" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">To Time (opt)</label>
+              <input id="eventToTime" type="time" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="eventToSuffix" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">To Suffix (opt)</label>
+              <select id="eventToSuffix" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">None</option>
+                <option value="కు">కు</option>
+                <option value="న">న</option>
+                <option value="నుండి">నుండి</option>
+                <option value="వరకు">వరకు</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="insertEventBtn" type="button" class="w-full px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition shadow-sm">
+                Insert Event Date
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Converter Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Input & Settings -->
+        <section class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">Input Text (Unicode Telugu)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Type or paste Unicode text below</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="pasteBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                Paste
+              </button>
+              <button id="sampleTextBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                Sample
+              </button>
+              <button id="clearInputBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+                Clear Text
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="unicodeInput"
+            maxlength="25000"
+            rows="8"
+            placeholder="ఇక్కడ తెలుగు యూనికోడ్ టెక్స్ట్ టైప్ చేయండి లేదా పేస్ట్ చేయండి..."
+            class="font-telugu w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-3 text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span id="charCount">Characters: 0 / 25000</span>
+            <div class="flex items-center gap-3">
+              <span id="syllableCount">Syllables parsed: 0</span>
+              <label class="inline-flex items-center gap-1.5">
+                <span>Size</span>
+                <input id="fontSizeSlider" type="range" min="13" max="22" value="15" class="w-16 accent-indigo-600" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Settings Checkboxes -->
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Anu Font Version</span>
+              <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+                <label class="cursor-pointer">
+                  <input type="radio" name="anuVersion" value="anu7" checked class="sr-only peer" />
+                  <span class="px-2.5 py-1 rounded-md block peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:font-semibold peer-checked:shadow-sm">Anu 7</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="anuVersion" value="anu6" class="sr-only peer" />
+                  <span class="px-2.5 py-1 rounded-md block peer-checked:bg-white dark:peer-checked:bg-slate-700 peer-checked:font-semibold peer-checked:shadow-sm">Anu 6</span>
+                </label>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer select-none">
+                <input id="replaceSpacesCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Replace spaces</span>
+              </label>
+
+              <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer select-none">
+                <input id="clickTapCopyCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" checked />
+                <span>Enable click/tap copy (outputs)</span>
+              </label>
+
+              <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer select-none">
+                <input id="autoCopyPasteCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" checked />
+                <span>Enable Auto-Copy on Pasting Text</span>
+              </label>
+
+              <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer select-none">
+                <input id="legacyAppsCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>For Legacy Apps</span>
+              </label>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 text-xs sm:text-sm cursor-pointer select-none">
+                  <input id="altRaVatthuCheck" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Alternative Ra vatthu (Type 02)</span>
+                </label>
+                <button id="raInfoBtn" type="button" class="text-xs font-medium hover:underline" style="color: var(--accent);">
+                  RTL Ra Vatthu Fonts ⓘ
+                </button>
+              </div>
+              <div id="raInfoBox" class="hidden mt-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p class="font-semibold mb-1">For these fonts, Ra Vatthu is from Right to Left (use Type 02):</p>
+                <p>Aaradhana, Amrutha, Bapu Bold, Bapu Brush, Bapu Script, Brahma Script, Chandra Script, Kusuma, Maanasa, Madhubala, Ramana Brush Regular, Ramana Script Regular, Ramana Script Medium Regular, Subhadra Regular.</p>
+              </div>
+            </div>
+          </div>
+
+          <button id="convertBtn" type="button" class="w-full py-3 px-4 rounded-xl btn-accent active:scale-[0.99] font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>🔁</span>
+            <span>Convert &amp; Copy</span>
+          </button>
+        </section>
+
+        <!-- Right: Outputs -->
+        <section class="lg:col-span-6 flex flex-col gap-5">
+          <!-- Modern Output -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex-1 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">Modern Output (Click/Tap to Copy)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">For Photoshop, Premiere Pro, CorelDRAW, MS Word</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="downloadRtfBtn" type="button" title="Download ANSI Windows-1252 RTF (preserves all control bytes for Word/PageMaker/CorelDRAW)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+                  .RTF
+                </button>
+                <button id="downloadTxtBtn" type="button" title="Download raw ANSI Windows-1252 .txt" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+                  .TXT
+                </button>
+                <button id="copyModernBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium badge-accent border border-indigo-200/60 dark:border-indigo-800/60 hover:opacity-90 transition">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="modernOutput"
+              tabindex="0"
+              role="button"
+              aria-label="Modern Non-Unicode Output (Click to copy)"
+              class="output-box flex-1 min-h-[170px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3.5 text-sm text-slate-800 dark:text-slate-200 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-600 transition"
+            >Converted Anu/Non-Unicode output will appear here...</div>
+          </div>
+
+          <!-- Legacy Output (shown when For Legacy Apps is checked) -->
+          <div id="legacyOutputCard" class="hidden bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/60 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold">Legacy Output (Click/Tap to Copy)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Windows-1252 Anu (for PageMaker 7.0 &amp; older DTP apps)</p>
+              </div>
+              <button id="copyLegacyBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+                Copy Legacy
+              </button>
+            </div>
+
+            <div
+              id="legacyOutput"
+              tabindex="0"
+              role="button"
+              aria-label="Legacy Non-Unicode Output (Click to copy)"
+              class="output-box min-h-[120px] rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/40 dark:bg-slate-950 p-3.5 text-sm text-slate-800 dark:text-slate-200 cursor-pointer hover:border-amber-400 transition"
+            ></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Conversion History -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-semibold">Conversion History</h2>
+            <span id="historyCountBadge" class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+          </div>
+          <button id="clearHistoryBtn" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
+            Clear
+          </button>
+        </div>
+        <div id="historyList" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+          <p class="text-xs text-slate-500 dark:text-slate-400 py-3">No history yet. Start converting!</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: MAPPING TABLE -->
+    <div id="viewMapping" class="hidden space-y-5">
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold">Unicode → Non-Unicode Glyph Mapping</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Reference table of vowels, consonants, matras, and special conjuncts used by the converter.</p>
+          </div>
+          <input id="mappingSearch" type="text" placeholder="Filter character (e.g. క, అ, ా)..." class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div id="mappingGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: HOW TO USE GUIDE -->
+    <div id="viewGuide" class="hidden space-y-5">
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Step-by-Step: Using the Converter</h2>
+        <ol class="list-decimal list-inside space-y-2.5">
+          <li><strong>Input Your Unicode Text:</strong> Type Telugu using Google Input Tools or Gboard, or paste existing Unicode text. You can also load a Telugu Bible verse or insert formatted event dates and times.</li>
+          <li><strong>Choose Optional Settings:</strong> Enable <em>Replace spaces</em> to prevent mid-word breaks when resizing text frames. Toggle <em>Alternative Ra vatthu (Type 02)</em> for right-to-left Ra-vatthu fonts (Aaradhana, Amrutha, Bapu, Chandra Script, etc.). Enable <em>For Legacy Apps</em> if you are pasting into PageMaker 7.0.</li>
+          <li><strong>Convert &amp; Copy:</strong> Click <strong>Convert &amp; Copy</strong> (or paste with Auto-Copy enabled), then paste into Photoshop, Premiere Pro, CorelDRAW, or Word and apply your installed Anu font.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-2.5 flex items-center gap-2">
+    <button id="mobileConvertBtn" type="button" class="flex-1 min-h-[44px] rounded-xl btn-accent font-semibold text-sm shadow-sm flex items-center justify-center gap-1.5">
+      <span>🔁</span>
+      <span>Convert &amp; Copy</span>
+    </button>
+    <button id="mobileCopyBtn" type="button" class="min-h-[44px] px-4 rounded-xl text-sm font-medium badge-accent border border-indigo-200/60 dark:border-indigo-800/60">
+      Copy
+    </button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // 1. Grounded Data: Telugu Bible Verses & Telugu Date/Time
+    // =========================================================
+    const BIBLE_VERSES = {
+      'ఆదికాండము (Genesis)': {
+        '1': {
+          '1': 'ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.',
+          '3': 'దేవుడు వెలుగు కమ్మని పలుకగా వెలుగు కలిగెను.'
+        }
+      },
+      'కీర్తనలు (Psalms)': {
+        '23': {
+          '1': 'యెహోవా నా కాపరి; నాకు లేమి కలుగదు.',
+          '2': 'పచ్చికగల చోట్ల ఆయన నన్ను పరుండజేయుచున్నాడు; శాంతికరమైన జలములయొద్ద నన్ను నడిపించుచున్నాడు.',
+          '3': 'నా ప్రాణమునకు ఆయన సేదదీర్చుచున్నాడు; తన నామమునుబట్టి నీతిమార్గములలో నన్ను నడిపించుచున్నాడు.'
+        },
+        '121': {
+          '1': 'కొండలతట్టు నా కన్నులెత్తుచున్నాను; నాకు సహాయము ఎక్కడనుండి వచ్చును?',
+          '2': 'భూమ్యాకాశములను సృజించిన యెహోవావలననే నాకు సహాయము కలుగును.'
+        }
+      },
+      'సామెతలు (Proverbs)': {
+        '3': {
+          '5': 'నీ స్వబుద్ధిని ఆధారము చేసికొనక నీ పూర్ణహృదయముతో యెహోవాయందు నమ్మకముంచుము.',
+          '6': 'నీ ప్రవర్తన అంతటియందు ఆయన అధికారమునకు ఒప్పుకొనుము; అప్పుడు ఆయన నీ త్రోవలను సరాళము చేయును.'
+        }
+      },
+      'యెషయా (Isaiah)': {
+        '41': {
+          '10': 'నీవు భయపడకుము నేను నీకు తోడైయున్నాను; దిగులుపడకుము నేను నీ దేవుడనైయున్నాను.'
+        }
+      },
+      'మత్తయి (Matthew)': {
+        '5': {
+          '14': 'మీరు లోకమునకు వెలుగైయున్నారు; కొండమీదనుండు పట్టణము మరుగైయుండనేరదు.'
+        },
+        '11': {
+          '28': 'ప్రయాసపడి భారము మోసికొనుచున్న సమస్త జనులారా, నా యొద్దకు రండి; నేను మీకు విశ్రాంతి కలుగజేతును.'
+        }
+      },
+      'యోహాను (John)': {
+        '3': {
+          '16': 'దేవుడు లోకమును ఎంతో ప్రేమించెను. కాగా ఆయన తన అద్వితీయకుమారునిగా పుట్టిన వానియందు విశ్వాసముంచు ప్రతివాడును నశింపక నిత్యజీవము పొందునట్లు ఆయనను అనుగ్రహించెను.'
+        },
+        '14': {
+          '6': 'యేసు నేనే మార్గమును, సత్యమును, జీవమును; నా ద్వారానే తప్ప యెవడును తండ్రియొద్దకు రాడు.'
+        }
+      },
+      'రోమీయులకు (Romans)': {
+        '8': {
+          '28': 'దేవుని ప్రేమించువారికి, అనగా ఆయన సంకల్పము చొప్పున పిలువబడినవారికి, మేలు కలుగుటకై సమస్తమును సమకూడి జరుగుచున్నవని యెరుగుదుము.'
+        }
+      },
+      'ఫిలిప్పీయులకు (Philippians)': {
+        '4': {
+          '13': 'నన్ను బలపరచువానియందే నేను సమస్తమును చేయగలను.'
+        }
+      }
+    };
+
+    const TELUGU_MONTHS = [
+      'జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్',
+      'జులై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'
+    ];
+    const TELUGU_DAYS = [
+      'ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం',
+      'గురువారం', 'శుక్రవారం', 'శనివారం'
+    ];
+
+    // =========================================================
+    // 2. Exact Anu 7 & Anu 6 Telugu Unicode -> Non-Unicode Engine
+    // =========================================================
+    const ANU_TABLES = {"anu7": {"letters": {"అ": "n", "ఆ": "€", "ఇ": "‚", "ఈ": "‡", "ఉ": "–", "ఊ": "}", "ఋ": "‹TT", "ౠ": "‹T¶", "ఌ": "~L", "ౡ": "~L", "ఎ": "m", "ఏ": "@", "ఐ": "×", "ఒ": "ÿ", "ఓ": "z", "ఔ": "W", "ం": "+", "ః": "'", "ఁ": "\"", "‘": "»", "’": "µ", "“": "»»", "”": "µµ", "ా": "Œ", "ి": "", "ీ": "™", "ు": "•", "ూ": "¯", "ృ": "", "ౄ": "²", "ె": "³", "ే": "À", "ై": "îÕ", "ొ": "¸", "ో": "Ë", "ౌ": "º", "ౖ": "Õ", "౦": "0", "౧": "1", "౨": "2", "౩": "3", "౪": "4", "౫": "5", "౬": "6", "౭": "7", "౮": "8", "౯": "9", "।": "ö", "॥": "öö"}, "ligatures": {"శ్రీ": "l", "ష్ట్ర": "h", "స్త్ర": "g"}, "syllables": {"క": "¿£", "కా": "¿±", "కి": "¿ì", "కీ": "¿¡", "కు": "Å£”", "కూ": "Å£L", "కె": "Â¿", "కే": "¹¿", "కై": "Â¿Õ", "కొ": "¿=", "కో": "¿Ã", "కౌ": "¿š", "కం": "¿£+", "కః": "¿£'", "క్": "¿ù", "కృ": "¿£", "కౄ": "¿£²", "కఁ": "¿£\"", "ఖ": "K", "ఖా": "U²", "ఖి": "Ï", "ఖీ": "F", "ఖు": "KT", "ఖూ": "KÖ", "ఖె": "UÉ", "ఖే": "Uñ", "ఖై": "UÉÕ", "ఖొ": "U¤", "ఖో": "UË", "ఖౌ": "U…", "ఖం": "K+", "ఖః": "K'", "ఖ్": "UÙ", "గ": ">£", "గా": ">±", "గి": "Ð", "గీ": "^", "గు": ">£T", "గూ": ">£Ö", "గె": "Â>", "గే": "¹>", "గై": "Â>Õ", "గొ": ">=", "గో": ">Ã", "గౌ": ">š", "గం": ">£+", "గః": ">£'", "గ్": ">´", "ఘ": "|˜ŸT", "ఘా": "|˜ŸÖ", "ఘి": "|˜¾T", "ఘీ": "|˜ÓT", "ఘు": "|˜ŸTT", "ఘూ": "|˜ŸTÖ", "ఘె": "™|˜T", "ఘే": "|˜T", "ఘై": "™|˜T®", "ఘొ": "|˜ŸT¤", "ఘో": "|˜ŸTË", "ఘౌ": "|˜ŸTò", "ఘం": "|˜ŸT+", "ఘః": "|˜ŸT'", "ఘ్": "|˜tT", "ఙ": "v", "ఞ": "x", "చ": "#á", "చా": "#", "చి": "º", "చీ": "N", "చు": "#áT", "చూ": "#áÖ", "చె": "#î", "చే": "#û", "చై": "#îÕ", "చొ": "#=", "చో": "#Ã", "చౌ": "#ê", "చం": "#á+", "చః": "#á'", "చ్": "#Y", "ఛ": "#óá", "ఛా": "#ó", "ఛి": "ºó", "ఛీ": "Nó", "ఛు": "#óáT", "ఛూ": "#óáÖ", "ఛె": "#óî", "ఛే": "#óû", "ఛై": "#óîÕ", "ఛొ": "#ó=", "ఛో": "#óÃ", "ఛౌ": "#óê", "ఛం": "#óá+", "ఛః": "#óá'", "ఛ్": "#óY", "జ": "È", "జా": "C²", "జి": "›", "జీ": "J", "జు": "E", "జూ": "p", "జె": "CÉ", "జే": "Cñ", "జై": "CÉÕ", "జొ": "C¤", "జో": "CË", "జౌ": "C…", "జం": "È+", "జః": "È'", "జ్": "CÙ", "ఝ": "sÁa", "ఝా": "sÁa²", "ఝి": "]a", "ఝీ": "¯a", "ఝు": "sÁaT", "ఝూ": "sÁaÖ", "ఝె": "Âsa", "ఝే": "¹sa", "ఝై": "Âsa®", "ఝొ": "ÂsaT", "ఝో": "Âsa²", "ఝౌ": "sÁaò", "ఝం": "sÁa+", "ఝః": "sÁa'", "ఝ్": "sYa", "ట": "³", "టా": "{²", "టి": "{ì", "టీ": "{¡", "టు": "³T", "టూ": "³Ö", "టె": "fÉ", "టే": "fñ", "టై": "fÉ®", "టొ": "{¤", "టో": "{Ë", "టౌ": "{…", "టం": "³+", "టః": "³'", "ట్": "{Ù", "ఠ": "sÄÁ", "ఠా": "sÄ", "ఠి": "]Ä", "ఠీ": "¯Ä", "ఠు": "sÄÁT", "ఠూ": "sÄÁÖ", "ఠె": "ÂsÄ", "ఠే": "¹sÄ", "ఠై": "ÂsÄÕ", "ఠొ": "sÄ=", "ఠో": "sÄÃ", "ఠౌ": "sÄš", "ఠం": "sÄÁ+", "ఠః": "sÄÁ'", "ఠ్": "sÄY", "డ": "&ƒ", "డా": "&†", "డి": "&", "డీ": "&ž", "డు": "&ƒT", "డూ": "&ƒÖ", "డె": "&î", "డే": "&û", "డై": "&îÕ", "డొ": "&=", "డో": "&Ã", "డౌ": "&ê", "డం": "&ƒ+", "డః": "&ƒ'", "డ్": "&Ž", "ఢ": "&óƒ", "ఢా": "&ó†", "ఢి": "&ó", "ఢీ": "&óž", "ఢు": "&óƒT", "ఢూ": "&óƒÖ", "ఢె": "&óî", "ఢే": "&óû", "ఢై": "&óîÕ", "ఢొ": "&ó=", "ఢో": "&óÃ", "ఢౌ": "&óê", "ఢం": "&óƒ+", "ఢః": "&óƒ'", "ఢ్": "&óŽ", "ణ": "D", "ణా": "D²", "ణి": "Dì", "ణీ": "D¡", "ణు": "DT", "ణూ": "DÖ", "ణె": "DÉ", "ణే": "Dñ", "ణై": "DÉ®", "ణొ": "D=", "ణో": "DÃ", "ణౌ": "D…", "ణం": "D+", "ణః": "D'", "ణ్": "DY", "త": "Ôá", "తా": "Ô", "తి": "Ü", "తీ": "r", "తు": "ÔáT", "తూ": "ÔáÖ", "తె": "Ôî", "తే": "Ôû", "తై": "ÔîÕ", "తొ": "Ô=", "తో": "ÔÃ", "తౌ": "Ôê", "తం": "Ôá+", "తః": "Ôá'", "త్": "ÔY", "థ": "<¸Š", "థా": "<¸‘", "థి": "~¸", "థీ": "B¸", "థు": "<¸ŠT", "థూ": "<¸ŠÖ", "థె": "<¸î", "థే": "<¸û", "థై": "<¸îÕ", "థొ": "<¸=", "థో": "<¸Ã", "థౌ": "<¸ê", "థం": "<¸Š+", "థః": "<¸Š'", "థ్": "<¸Ž", "ద": "<Š", "దా": "<‘", "ది": "~", "దీ": "B", "దు": "<ŠT", "దూ": "<ŠÖ", "దె": "<î", "దే": "<û", "దై": "<îÕ", "దొ": "<=", "దో": "<Ã", "దౌ": "<ê", "దం": "<Š+", "దః": "<Š'", "ద్": "<Ž", "ధ": "<óŠ", "ధా": "<ó‘", "ధి": "~ó", "ధీ": "Bó", "ధు": "<óŠT", "ధూ": "<óŠÖ", "ధె": "<óî", "ధే": "<óû", "ధై": "<óîÕ", "ధొ": "<ó=", "ధో": "<óÃ", "ధౌ": "<óê", "ధం": "<óŠ+", "ధః": "<óŠ'", "ధ్": "<óŽ", "న": "q", "నా": "H", "ని": "“", "నీ": "ú", "ను": "qT", "నూ": "qÖ", "నె": "Hî", "నే": "Hû", "నై": "HîÕ", "నొ": "H=", "నో": "HÃ", "నౌ": "Hê", "నం": "q+", "నః": "q'", "న్": "HŽ", "ప": "|Ÿ", "పా": "bÍ", "పి": "|¾", "పీ": "|Ó", "పు": "|ŸÚ", "పూ": "|ŸP", "పె": "™|", "పే": "|", "పై": "™|Õ", "పొ": "bõ", "పో": "bþ", "పౌ": "bå", "పం": "|Ÿ+", "పః": "|Ÿ'", "ప్": "|t", "ఫ": "|˜Ÿ", "ఫా": "b˜Í", "ఫి": "|˜¾", "ఫీ": "|˜Ó", "ఫు": "|˜ŸÚ", "ఫూ": "|˜ŸP", "ఫె": "™|˜", "ఫే": "|˜", "ఫై": "™|˜Õ", "ఫొ": "b˜õ", "ఫో": "b˜þ", "ఫౌ": "b˜å", "ఫం": "|˜Ÿ+", "ఫః": "|˜Ÿ'", "ఫ్": "|˜t", "బ": "‹", "బా": "u²", "బి": "_", "బీ": ";", "బు": "‹T", "బూ": "‹Ö", "బె": "uÉ", "బే": "uñ", "బై": "uÉÕ", "బొ": "u¤", "బో": "uË", "బౌ": "u…", "బం": "‹+", "బః": "‹'", "బ్": "uÙ", "భ": "uó„", "భా": "uó²", "భి": "_ó", "భీ": ";ó", "భు": "uó„T", "భూ": "uó„Ö", "భె": "uóÉ", "భే": "uóñ", "భై": "uóÉÕ", "భొ": "uó¤", "భో": "uóË", "భౌ": "uó…", "భం": "uó„+", "భః": "uó„'", "భ్": "uóÙ", "మ": "eT", "మా": "eÖ", "మి": "$T", "మీ": "MT", "ము": "eTT", "మూ": "eTÖ", "మె": "yîT", "మే": "yûT", "మై": "yîT®", "మొ": "yîTT", "మో": "yîÖ", "మౌ": "eTò", "మం": "eT+", "మః": "eT'", "మ్": "yŽT", "య": "jáT", "యా": "jáÖ", "యి": "sTT", "యీ": "sTÖ", "యు": "jáTT", "యూ": "jáTÖ", "యె": "jîT", "యే": "jûT", "యై": "jî®T", "యొ": "jîTT", "యో": "jîÖ", "యౌ": "jáTò", "యం": "jáT+", "యః": "jáT'", "య్": "jYT", "ర": "sÁ", "రా": "s", "రి": "]", "రీ": "¯", "రు": "sÁT", "రూ": "sÁÖ", "రె": "Âs", "రే": "¹s", "రై": "ÂsÕ", "రొ": "s=", "రో": "sÃ", "రౌ": "sš", "రం": "sÁ+", "రః": "sÁ'", "ర్": "sY", "ల": "\\", "లా": "ý²", "లి": "*", "లీ": "©", "లు": "\\T", "లూ": "\\Ö", "లె": "ýÉ", "లే": "ýñ", "లై": "ýÉÕ", "లొ": "ý¤", "లో": "ýË", "లౌ": "ý…", "లం": "\\+", "లః": "\\'", "ల్": "ýÙ", "వ": "e", "వా": "y", "వి": "$", "వీ": "M", "వు": "eÚ", "వూ": "eP", "వె": "yî", "వే": "yû", "వై": "yîÕ", "వొ": "y=", "వో": "yÃ", "వౌ": "yê", "వం": "e+", "వః": "e'", "వ్": "yŽ", "శ": "Xø", "శా": "Xæ", "శి": "¥", "శీ": "o", "శు": "Xø—", "శూ": "XøS", "శె": "Xè", "శే": "Xâ", "శై": "XèÕ", "శొ": "X¤", "శో": "XË", "శౌ": "X…", "శం": "Xø+", "శః": "Xø'", "శ్": "XÙ", "ష": "wŸ", "షా": "cÍ", "షి": "w¾", "షీ": "wÓ", "షు": "wŸ§", "షూ": "wŸO", "షె": "™w", "షే": "w", "షై": "™wÕ", "షొ": "cþ", "షో": "cþ", "షౌ": "cå", "షం": "wŸ+", "షః": "wŸ'", "ష్": "wt", "స": "dŸ", "సా": "kÍ", "సి": "d¾", "సీ": "dÓ", "సు": "dŸT", "సూ": "dŸÖ", "సె": "™d", "సే": "d", "సై": "™dÕ", "సొ": "kõ", "సో": "kþ", "సౌ": "kå", "సం": "dŸ+", "సః": "dŸ'", "స్": "dt", "హ": "VŸ²", "హా": "VŸä", "హి": "V¾²", "హీ": "VÓ²", "హు": "VŸQ", "హూ": "VŸA", "హె": "™V²", "హే": "V²", "హై": "™VÕ²", "హొ": "™VQ", "హో": "¬", "హౌ": "VŸ²…", "హం": "VŸ²+", "హః": "VŸ²'", "హ్": "Vt²", "ళ": "Þø", "ళా": "Þ²", "ళి": "[", "ళీ": "°", "ళు": "Þø—", "ళూ": "ÞøS", "ళె": "Þè", "ళే": "Þâ", "ళై": "ÞèÕ", "ళొ": "Þ¤", "ళో": "ÞË", "ళౌ": "Þ…", "ళం": "Þø+", "ళః": "Þø'", "ళ్": "ÞÙ", "ఱ": "i", "ఱా": "i²", "ఱి": "iì", "ఱీ": "i¡", "ఱు": "iT", "ఱూ": "iÖ", "ఱె": "iÉ", "ఱే": "iñ", "ఱై": "iÉ®", "ఱొ": "i=", "ఱో": "iÃ", "ఱౌ": "i…", "ఱం": "i+", "ఱః": "i'", "ఱ్": "iY", "క్ష": "¿£Œ", "క్షా": "¿Œ±", "క్షి": "¿ìŒ", "క్షీ": "¿¡Œ", "క్షు": "Å£Œ”", "క్షూ": "Å£ŒL", "క్షృ": "¿£Œ", "క్షౄ": "¿£Œ²", "క్షె": "Â¿Œ", "క్షే": "¹¿Œ", "క్షై": "Â¿Œí", "క్షొ": "¿Œ=", "క్షో": "¿ŒÃ", "క్షౌ": "¿Œš", "క్షం": "¿£Œ+", "క్షః": "¿£Œ'", "క్ష్": "¿Œù"}, "vattu": {"్క": "Ø", "్ఖ": "‰", "్గ": "Z", "్ఘ": "é", "్చ": "Ì", "్ఛ": "ÌÛ", "్జ": "¨", "్ఞ": "ã", "్ట": "¼", "్ఠ": "÷", "్డ": "¦", "్ణ": "’", "్త": "ï", "్థ": "œ", "్ద": "Ý", "్ధ": "Æ", "్న": "•", "్ప": "Î", "్ఫ": "ÎÛ", "్బ": "Ò", "్భ": "ÒÛ", "్మ": "ˆ", "్య": "«", "్ర": "ç", "్ల": "¢", "్వ": "Ç", "్శ": "ô", "్ష": "ü", "్స": "à", "్హ": "½", "్ళ": "ß", "్ఱ": "À", "్ష్మ": ";", "్పు": "C", "్క్ష్మ": "ë", "్ప్పు": "ð"}}, "anu6": {"letters": {"అ": "J", "ఆ": "P", "ఇ": "W", "ఈ": "D", "ఉ": "L", "ఊ": "T", "ఋ": "|°°", "ౠ": "|°¶", "ఌ": "~L", "ౡ": "~L", "ఎ": "Z", "ఏ": "U", "ఐ": "S", "ఒ": "X", "ఓ": "F", "ఔ": "B", "ం": "O", "ః": ":", "ఁ": "–", "‘": "'", "’": "Ñ", "“": "''", "”": "ÑÑ", "ా": "Œ", "ి": "", "ీ": "™", "ు": "•", "ూ": "¯", "ృ": "$", "ౄ": "$ì", "ె": "³", "ే": "À", "ై": "³Ø", "ొ": "¸", "ో": "Ë", "ౌ": "º", "ౖ": "Ø", "౦": "0", "౧": "1", "౨": "2", "౩": "3", "౪": "4", "౫": "5", "౬": "6", "౭": "7", "౮": "8", "౯": "9", "।": "I", "॥": "II"}, "ligatures": {"శ్రీ": "N", "ష్ట్ర": "R", "స్త్ర": "G"}, "syllables": {"క": "H›", "కా": "Hê", "కి": "H÷", "కీ": "H©", "కు": "ä›½", "కూ": "ä›€", "కె": "ïH", "కే": "öH", "కై": "ïHá", "కొ": "Hù", "కో": "HË", "కౌ": "HÒ", "కం": "H›O", "కః": "H›:", "క్": "H±", "కృ": "H›$", "కౄ": "H›$ì", "కఁ": "H›–", "ఖ": "Y", "ఖా": "Mì", "ఖి": "d", "ఖీ": "v", "ఖు": "Y°", "ఖూ": "Y¶", "ఖె": "Mÿ", "ఖే": "Mè", "ఖై": "Mÿá", "ఖొ": "Mç", "ఖో": "MÕ", "ఖౌ": "Mº", "ఖం": "YO", "ఖః": "Y:", "ఖ్": "M˜", "గ": "Q®", "గా": "Qê", "గి": "y", "గీ": "w", "గు": "Q®°", "గూ": "Q®¶", "గె": "ïQ", "గే": "öQ", "గై": "ïQá", "గొ": "Qù", "గో": "QË", "గౌ": "QÒ", "గం": "Q®O", "గః": "Q®:", "గ్": "Q·", "ఘ": "„¦¬°", "ఘా": "„¦¬¶", "ఘి": "„¦²°", "ఘీ": "„¦Ô°", "ఘు": "„¦¬ò", "ఘూ": "„¦¬ü", "ఘె": "Ì„¦°", "ఘే": "À„¦°", "ఘై": "Ì„¦°Ø", "ఘొ": "„¦¬°ç", "ఘో": "„¦¬°Õ", "ఘౌ": "„¦¬°¿", "ఘం": "„¦¬°O", "ఘః": "„¦¬°:", "ఘ్": "„¦¹°", "ఙ": "V", "ఞ": "&", "చ": "KÇ", "చా": "KŒ", "చి": "z", "చీ": "p", "చు": "KÇ°", "చూ": "KÇ¶", "చె": "K³", "చే": "KÍ", "చై": "K³á", "చొ": "Kù", "చో": "KË", "చౌ": "Kñ", "చం": "KÇO", "చః": "KÇ:", "చ్": "KŸ", "ఛ": "KÇ", "ఛా": "KŒ", "ఛి": "z", "ఛీ": "p", "ఛు": "KÇ°", "ఛూ": "KÇ¶", "ఛె": "K³", "ఛే": "KÍ", "ఛై": "K³á", "ఛొ": "Kù", "ఛో": "KË", "ఛౌ": "Kñ", "ఛం": "KÇO", "ఛః": "KÇ:", "ఛ్": "KŸ", "జ": "[", "జా": "*ì", "జి": "l", "జీ": "r", "జు": "A", "జూ": "E", "జె": "*ÿ", "జే": "*è", "జై": "*ÿá", "జొ": "*ç", "జో": "*Õ", "జౌ": "*º", "జం": "[O", "జః": "[:", "జ్": "*˜", "ఝ": "~¡­", "ఝా": "~¡­ì", "ఝి": "i­", "ఝీ": "s­", "ఝు": "~¡­°", "ఝూ": "~¡­¶", "ఝె": "ï~­", "ఝే": "ö~­", "ఝై": "ï~­Ø", "ఝొ": "ï~­°", "ఝో": "ï~­ì", "ఝౌ": "~¡­¿", "ఝం": "~¡­O", "ఝః": "~¡­:", "ఝ్": "~Ÿ­", "ట": "@", "టా": "\\ì", "టి": "\\÷", "టీ": "\\©", "టు": "@°", "టూ": "@¶", "టె": ">ÿ", "టే": ">è", "టై": ">ÿØ", "టొ": "\\ç", "టో": "\\Õ", "టౌ": "\\º", "టం": "@O", "టః": "@:", "ట్": "\\˜", "ఠ": "~”¡", "ఠా": "~”Œ", "ఠి": "i”", "ఠీ": "s”", "ఠు": "~”¡°", "ఠూ": "~”¡¶", "ఠె": "ï~”", "ఠే": "ö~”", "ఠై": "ï~”á", "ఠొ": "~”ù", "ఠో": "~”Ë", "ఠౌ": "~”Ò", "ఠం": "~”¡O", "ఠః": "~”¡:", "ఠ్": "~”Ÿ", "డ": "_È", "డా": "_¨", "డి": "_", "డీ": "_™", "డు": "_È°", "డూ": "_È¶", "డె": "_³", "డే": "_Í", "డై": "_³á", "డొ": "_ù", "డో": "_Ë", "డౌ": "_ñ", "డం": "_ÈO", "డః": "_È:", "డ్": "_£", "ఢ": "_È", "ఢా": "_¨", "ఢి": "_", "ఢీ": "_™", "ఢు": "_È°", "ఢూ": "_È¶", "ఢె": "_³", "ఢే": "_Í", "ఢై": "_³á", "ఢొ": "_ù", "ఢో": "_Ë", "ఢౌ": "_ñ", "ఢం": "_ÈO", "ఢః": "_È:", "ఢ్": "_£", "ణ": "}", "ణా": "}ì", "ణి": "}÷", "ణీ": "}©", "ణు": "}°", "ణూ": "}¶", "ణె": "}ÿ", "ణే": "}è", "ణై": "}ÿØ", "ణొ": "}ù", "ణో": "}Ë", "ణౌ": "}º", "ణం": "}O", "ణః": "}:", "ణ్": "}Ÿ", "త": "`Ç", "తా": "`Œ", "తి": "u", "తీ": "f", "తు": "`Ç°", "తూ": "`Ç¶", "తె": "`³", "తే": "`Í", "తై": "`³á", "తొ": "`ù", "తో": "`Ë", "తౌ": "`ñ", "తం": "`ÇO", "తః": "`Ç:", "త్": "`Ÿ", "థ": "^ŠÎ", "థా": "^Š¥", "థి": "kŠ", "థీ": "nŠ", "థు": "^ŠÎ°", "థూ": "^ŠÎ¶", "థె": "^Š³", "థే": "^ŠÍ", "థై": "^Š³á", "థొ": "^Šù", "థో": "^ŠË", "థౌ": "^Šñ", "థం": "^ŠÎO", "థః": "^ŠÎ:", "థ్": "^Š£", "ద": "^Î", "దా": "^¥", "ది": "k", "దీ": "n", "దు": "^Î°", "దూ": "^Î¶", "దె": "^³", "దే": "^Í", "దై": "^³á", "దొ": "^ù", "దో": "^Ë", "దౌ": "^ñ", "దం": "^ÎO", "దః": "^Î:", "ద్": "^£", "ధ": "^Î", "ధా": "^¥", "ధి": "k", "ధీ": "n", "ధు": "^Î°", "ధూ": "^Î¶", "ధె": "^³", "ధే": "^Í", "ధై": "^³á", "ధొ": "^ù", "ధో": "^Ë", "ధౌ": "^ñ", "ధం": "^ÎO", "ధః": "^Î:", "ధ్": "^£", "న": "#", "నా": "<Œ", "ని": "x", "నీ": "h", "ను": "#°", "నూ": "#¶", "నె": "<³", "నే": "<Í", "నై": "<³á", "నొ": "<ù", "నో": "<Ë", "నౌ": "<ñ", "నం": "#O", "నః": "#:", "న్": "<£", "ప": "„¬", "పా": "‡", "పి": "„²", "పీ": "„Ô", "పు": "„¬ô", "పూ": "„¬î", "పె": "Ì„", "పే": "À„", "పై": "Ì„á", "పొ": "‡Ú", "పో": "‡é", "పౌ": "‡Ï", "పం": "„¬O", "పః": "„¬:", "ప్": "„¹", "ఫ": "„¦¬", "ఫా": "‡¦", "ఫి": "„¦²", "ఫీ": "„¦Ô", "ఫు": "„¦¬ô", "ఫూ": "„¦¬î", "ఫె": "Ì„¦", "ఫే": "À„¦", "ఫై": "Ì„¦á", "ఫొ": "‡¦Ú", "ఫో": "‡¦é", "ఫౌ": "‡¦Ï", "ఫం": "„¦¬O", "ఫః": "„¦¬:", "ఫ్": "„¦¹", "బ": "|", "బా": "ƒì", "బి": "a", "బీ": "c", "బు": "|°", "బూ": "|¶", "బె": "ƒÿ", "బే": "ƒè", "బై": "ƒÿá", "బొ": "ƒç", "బో": "ƒÕ", "బౌ": "ƒº", "బం": "|O", "బః": "|:", "బ్": "ƒ˜", "భ": "ƒ’", "భా": "ƒì", "భి": "a", "భీ": "c", "భు": "ƒ’°", "భూ": "ƒ’¶", "భె": "ƒÿ", "భే": "ƒè", "భై": "ƒÿá", "భొ": "ƒç", "భో": "ƒÕ", "భౌ": "ƒº", "భం": "ƒ’O", "భః": "ƒ’:", "భ్": "ƒ˜", "మ": "=°", "మా": "=¶", "మి": "q°", "మీ": "g°", "ము": "=ò", "మూ": "=ü", "మె": "\"³°", "మే": "\"Í°", "మై": "\"³°Ø", "మొ": "\"³ò", "మో": "\"³¶", "మౌ": "=°¿", "మం": "=°O", "మః": "=°:", "మ్": "\"£°", "య": "†Ç°", "యా": "†Ç¶", "యి": "~ò", "యీ": "~ü", "యు": "†Çò", "యూ": "†Çü", "యె": "†³°", "యే": "†Í°", "యై": "†³Ø°", "యొ": "†³ò", "యో": "†³¶", "యౌ": "†Ç°¿", "యం": "†Ç°O", "యః": "†Ç°:", "య్": "†Ÿ°", "ర": "~¡", "రా": "~Œ", "రి": "i", "రీ": "s", "రు": "~¡°", "రూ": "~¡¶", "రె": "ï~", "రే": "ö~", "రై": "ï~á", "రొ": "~ù", "రో": "~Ë", "రౌ": "~Ò", "రం": "~¡O", "రః": "~¡:", "ర్": "~Ÿ", "ల": "", "లా": "…ì", "లి": "e", "లీ": "b", "లు": "°", "లూ": "¶", "లె": "…ÿ", "లే": "…è", "లై": "…ÿá", "లొ": "…ç", "లో": "…Õ", "లౌ": "…º", "లం": "O", "లః": ":", "ల్": "…˜", "వ": "=", "వా": "\"Œ", "వి": "q", "వీ": "g", "వు": "=ô", "వూ": "=î", "వె": "\"³", "వే": "\"Í", "వై": "\"³á", "వొ": "\"ù", "వో": "\"Ë", "వౌ": "\"ñ", "వం": "=O", "వః": "=:", "వ్": "\"£", "శ": "‰×", "శా": "‰§", "శి": "t", "శీ": "j", "శు": "‰×Ã", "శూ": "‰×´", "శె": "‰Ü", "శే": "‰õ", "శై": "‰Üá", "శొ": "‰ç", "శో": "‰Õ", "శౌ": "‰º", "శం": "‰×O", "శః": "‰×:", "శ్": "‰˜", "ష": "+¬", "షా": "‘", "షి": "+²", "షీ": "+Ô", "షు": "+¬µ", "షూ": "+¬¯", "షె": "Ì+", "షే": "À+", "షై": "Ì+á", "షొ": "‘Ú", "షో": "‘é", "షౌ": "‘Ï", "షం": "+¬O", "షః": "+¬:", "ష్": "+¹", "స": "‹¬", "సా": "ª", "సి": "‹²", "సీ": "‹Ô", "సు": "‹¬°", "సూ": "‹¬¶", "సె": "Ì‹", "సే": "À‹", "సై": "Ì‹á", "సొ": "ªÚ", "సో": "ªé", "సౌ": "ªÏ", "సం": "‹¬O", "సః": "‹¬:", "స్": "‹¹", "హ": "‚¬ì", "హా": "‚¬ð", "హి": "‚²ì", "హీ": "‚Ôì", "హు": "‚¬•", "హూ": "‚¬ú", "హె": "Ì‚ì", "హే": "À‚ì", "హై": "Ì‚áì", "హొ": "‚¬ì¸", "హో": "‚¬ìÙ", "హౌ": "‚¬ìº", "హం": "‚¬ìO", "హః": "‚¬ì:", "హ్": "‚¹ì", "ళ": "ˆ×", "ళా": "ˆì", "ళి": "o", "ళీ": "m", "ళు": "ˆ×Ã", "ళూ": "ˆ×´", "ళె": "ˆÜ", "ళే": "ˆõ", "ళై": "ˆÜá", "ళొ": "ˆç", "ళో": "ˆÕ", "ళౌ": "ˆº", "ళం": "ˆ×O", "ళః": "ˆ×:", "ళ్": "ˆ˜", "ఱ": "Ž", "ఱా": "Žì", "ఱి": "Ž÷", "ఱీ": "Ž©", "ఱు": "Ž°", "ఱూ": "Ž¶", "ఱె": "Žÿ", "ఱే": "Žè", "ఱై": "ŽÿØ", "ఱొ": "Žù", "ఱో": "ŽÕ", "ఱౌ": "Žº", "ఱం": "ŽO", "ఱః": "Ž:", "ఱ్": "ŽŸ", "క్ష": "H›Æ", "క్షా": "HÆê", "క్షి": "H÷Æ", "క్షీ": "H©Æ", "క్షు": "ä›Æ½", "క్షూ": "ä›Æ€", "క్షృ": "H›Æ$", "క్షౄ": "H›Æ$ì", "క్షె": "ïHÆ", "క్షే": "öHÆ", "క్షై": "ïHÆå", "క్షొ": "HÆù", "క్షో": "HÆË", "క్షౌ": "HÆÒ", "క్షం": "H›ÆO", "క్షః": "H›Æ:", "క్ష్": "HÆ±"}, "vattu": {"్క": "ø", "్ఖ": "š", "్గ": "¾", "్ఘ": "É", "్చ": "ó", "్ఛ": "ó", "్జ": "û", "్ఝ": "~¡­", "్ఞ": "ý", "్ట": "“", "్ఠ": "»", "్డ": "Û", "్ణ": "â", "్త": "ë", "్థ": "Ö", "్ద": "í", "్ధ": "œ", "్న": "ß", "్ప": "æ", "్ఫ": "æ", "్బ": "Ä", "్భ": "Ä", "్మ": "à", "్య": "¼", "్ర": "ã", "్ల": "Á", "్వ": "Þ", "్శ": "Å", "్ష": "Â", "్స": "ž", "్హ": "", "్ళ": "¤", "్ఱ": "]", "్ష్మ": ";", "్పు": "C", "్ౘ్": "ó", "్ౙ": "û"}}};
+
+    const TELUGU_CONSONANTS = new Set([
+      'క','ఖ','గ','ఘ','ఙ','చ','ఛ','జ','ఝ','ఞ',
+      'ట','ఠ','డ','ఢ','ణ','త','థ','ద','ధ','న',
+      'ప','ఫ','బ','భ','మ','య','ర','ఱ','ల','ళ',
+      'వ','శ','ష','స','హ'
+    ]);
+    const TELUGU_MATRAS = new Set(['ా','ి','ీ','ు','ూ','ృ','ౄ','ె','ే','ై','ొ','ో','ౌ','్']);
+    const TELUGU_SIGNS = new Set(['ం','ః','ఁ']);
+
+    const CP1252_TO_LATIN1 = {
+      '\u20AC': '\u0080', '\u201A': '\u0082', '\u0192': '\u0083', '\u201E': '\u0084',
+      '\u2026': '\u0085', '\u2020': '\u0086', '\u2021': '\u0087', '\u02C6': '\u0088',
+      '\u2030': '\u0089', '\u0160': '\u008A', '\u2039': '\u008B', '\u0152': '\u008C',
+      '\u017D': '\u008E', '\u2018': '\u0091', '\u2019': '\u0092', '\u201C': '\u0093',
+      '\u201D': '\u0094', '\u2022': '\u0095', '\u2013': '\u0096', '\u2014': '\u0097',
+      '\u02DC': '\u0098', '\u2122': '\u0099', '\u0161': '\u009A', '\u203A': '\u009B',
+      '\u0153': '\u009C', '\u017E': '\u009E', '\u0178': '\u009F'
+    };
+
+    function convertTeluguLine(text, options) {
+      const tbl = ANU_TABLES[options.anuVersion || 'anu7'];
+      let out = '';
+      let syllables = 0;
+      let i = 0;
+      const len = text.length;
+
+      while (i < len) {
+        const ch = text[i];
+
+        if (ch === ' ') {
+          out += options.replaceSpaces ? '\u00A0' : ' ';
+          i++;
+          continue;
+        }
+
+        // 1. Check 5-char ligatures (ష్ట్ర, స్త్ర) and 4-char ligature (శ్రీ)
+        const slice5 = text.slice(i, i + 5);
+        if (tbl.ligatures[slice5]) {
+          syllables++;
+          out += tbl.ligatures[slice5];
+          i += 5;
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            out += tbl.letters[text[i]] || text[i];
+            i++;
+          }
+          continue;
+        }
+        const slice4 = text.slice(i, i + 4);
+        if (tbl.ligatures[slice4]) {
+          syllables++;
+          out += tbl.ligatures[slice4];
+          i += 4;
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            out += tbl.letters[text[i]] || text[i];
+            i++;
+          }
+          continue;
+        }
+
+        // 2. Check standalone letters, vowels, digits, signs
+        if (tbl.letters[ch]) {
+          out += tbl.letters[ch];
+          if (ch >= 'అ' && ch <= 'ఔ') syllables++;
+          i++;
+          continue;
+        }
+
+        // 3. Consonant cluster (including క్ష)
+        if (TELUGU_CONSONANTS.has(ch)) {
+          syllables++;
+          let base = ch;
+          i++;
+
+          // Special base: క్ష
+          if (base === 'క' && text[i] === '్' && text[i + 1] === 'ష') {
+            base = 'క్ష';
+            i += 2;
+          }
+
+          // Collect vatthus (్ + C)
+          const vatthus = [];
+          let hasPollu = false;
+          while (i < len && text[i] === '్') {
+            if (i + 1 < len && TELUGU_CONSONANTS.has(text[i + 1])) {
+              // Check multi-vattu (్ష్మ, ్క్ష్మ, ్పు, ్ప్పు)
+              if (text.slice(i, i + 6) === '్క్ష్మ' && tbl.vattu['్క్ష్మ']) {
+                vatthus.push('్క్ష్మ');
+                i += 6;
+                continue;
+              }
+              if (text.slice(i, i + 4) === '్ష్మ' && tbl.vattu['్ష్మ']) {
+                vatthus.push('్ష్మ');
+                i += 4;
+                continue;
+              }
+              vatthus.push('్' + text[i + 1]);
+              i += 2;
+            } else {
+              hasPollu = true;
+              i++;
+              break;
+            }
+          }
+
+          let matra = '';
+          if (hasPollu) {
+            matra = '్';
+          } else if (i < len && TELUGU_MATRAS.has(text[i])) {
+            matra = text[i];
+            i++;
+          }
+
+          let sign = '';
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            sign = text[i];
+            i++;
+          }
+
+          // Look up base + matra + sign or base + matra
+          let baseOut = '';
+          if (sign && tbl.syllables[base + matra + sign]) {
+            baseOut = tbl.syllables[base + matra + sign];
+            sign = '';
+          } else if (tbl.syllables[base + matra]) {
+            baseOut = tbl.syllables[base + matra];
+          } else {
+            baseOut = (tbl.syllables[base] || base) + (matra ? (tbl.letters[matra] || matra) : '');
+          }
+
+          let raPre = '';
+          let vatthuPost = '';
+          for (const v of vatthus) {
+            const vGlyph = tbl.vattu[v] || '';
+            if (v === '్' + 'ర') {
+              if (options.altRaVatthu) {
+                vatthuPost += vGlyph; // Type 02: RTL after base
+              } else {
+                raPre += vGlyph; // Type 01: before base
+              }
+            } else {
+              vatthuPost += vGlyph;
+            }
+          }
+
+          const signOut = sign ? (tbl.letters[sign] || sign) : '';
+          out += raPre + baseOut + vatthuPost + signOut;
+          continue;
+        }
+
+        out += ch;
+        i++;
+      }
+
+      return { text: out, syllables };
+    }
+
+    function toPuaEncoding(cp1252Text) {
+      // Shifts converted Anu glyph bytes (0x21-0xFF) into Unicode PUA (U+F0xx) so modern apps never drop C1 control bytes
+      return Array.from(cp1252Text).map((c) => {
+        const cp = c.codePointAt(0);
+        if (c === ' ' || c === '\u00A0' || c === '\n' || c === '\r' || c === '\t') return c;
+        if (cp >= 0x0C66 && cp <= 0x0C6F) return c; // preserve Telugu digits if unmapped
+        const b = UNICODE_TO_CP1252_BYTE[cp];
+        const code = b !== undefined ? b : cp;
+        if (code >= 0x21 && code <= 0xFF) {
+          return String.fromCodePoint(0xF000 + code);
+        }
+        return c;
+      }).join('');
+    }
+
+    function convertTeluguLineWithPua(text, options) {
+      // Run syllabic conversion and track which spans were Telugu vs passthrough ASCII/digits/punctuation
+      const tbl = ANU_TABLES[options.anuVersion || 'anu7'];
+      let legacyOut = '';
+      let puaOut = '';
+      let syllables = 0;
+      let i = 0;
+      const len = text.length;
+
+      function pushGlyphs(str) {
+        legacyOut += str;
+        puaOut += toPuaEncoding(str);
+      }
+
+      while (i < len) {
+        const ch = text[i];
+
+        if (ch === ' ') {
+          const sp = options.replaceSpaces ? '\u00A0' : ' ';
+          legacyOut += sp;
+          puaOut += sp;
+          i++;
+          continue;
+        }
+
+        // Preserve Telugu digits ౦-౯ in Modern PUA output, convert to 0-9 in Legacy
+        if (ch >= '౦' && ch <= '౯') {
+          legacyOut += String(ch.charCodeAt(0) - 0x0C66);
+          puaOut += ch;
+          i++;
+          continue;
+        }
+
+        const slice5 = text.slice(i, i + 5);
+        if (tbl.ligatures[slice5]) {
+          syllables++;
+          pushGlyphs(tbl.ligatures[slice5]);
+          i += 5;
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            pushGlyphs(tbl.letters[text[i]] || text[i]);
+            i++;
+          }
+          continue;
+        }
+        const slice4 = text.slice(i, i + 4);
+        if (tbl.ligatures[slice4]) {
+          syllables++;
+          pushGlyphs(tbl.ligatures[slice4]);
+          i += 4;
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            pushGlyphs(tbl.letters[text[i]] || text[i]);
+            i++;
+          }
+          continue;
+        }
+
+        if (tbl.letters[ch]) {
+          pushGlyphs(tbl.letters[ch]);
+          if (ch >= 'అ' && ch <= 'ఔ') syllables++;
+          i++;
+          continue;
+        }
+
+        if (TELUGU_CONSONANTS.has(ch)) {
+          syllables++;
+          let base = ch;
+          i++;
+
+          if (base === 'క' && text[i] === '్' && text[i + 1] === 'ష') {
+            base = 'క్ష';
+            i += 2;
+          }
+
+          const vatthus = [];
+          let hasPollu = false;
+          while (i < len && text[i] === '్') {
+            if (i + 1 < len && TELUGU_CONSONANTS.has(text[i + 1])) {
+              if (text.slice(i, i + 6) === '్క్ష్మ' && tbl.vattu['్క్ష్మ']) {
+                vatthus.push('్క్ష్మ');
+                i += 6;
+                continue;
+              }
+              if (text.slice(i, i + 4) === '్ష్మ' && tbl.vattu['్ష్మ']) {
+                vatthus.push('్ష్మ');
+                i += 4;
+                continue;
+              }
+              vatthus.push('్' + text[i + 1]);
+              i += 2;
+            } else {
+              hasPollu = true;
+              i++;
+              break;
+            }
+          }
+
+          let matra = '';
+          if (hasPollu) {
+            matra = '్';
+          } else if (i < len && TELUGU_MATRAS.has(text[i])) {
+            matra = text[i];
+            i++;
+          }
+
+          let sign = '';
+          if (i < len && TELUGU_SIGNS.has(text[i])) {
+            sign = text[i];
+            i++;
+          }
+
+          let baseOut = '';
+          if (sign && tbl.syllables[base + matra + sign]) {
+            baseOut = tbl.syllables[base + matra + sign];
+            sign = '';
+          } else if (tbl.syllables[base + matra]) {
+            baseOut = tbl.syllables[base + matra];
+          } else {
+            baseOut = (tbl.syllables[base] || base) + (matra ? (tbl.letters[matra] || matra) : '');
+          }
+
+          let raPre = '';
+          let vatthuPost = '';
+          for (const v of vatthus) {
+            const vGlyph = tbl.vattu[v] || '';
+            if (v === '్' + 'ర') {
+              if (options.altRaVatthu) vatthuPost += vGlyph;
+              else raPre += vGlyph;
+            } else {
+              vatthuPost += vGlyph;
+            }
+          }
+
+          const signOut = sign ? (tbl.letters[sign] || sign) : '';
+          pushGlyphs(raPre + baseOut + vatthuPost + signOut);
+          continue;
+        }
+
+        // Passthrough English, ASCII numbers, punctuation, newlines
+        legacyOut += ch;
+        puaOut += ch;
+        i++;
+      }
+
+      return { modern: puaOut, legacy: legacyOut, syllables };
+    }
+
+    function convertText(input, options) {
+      if (!input) return { modern: '', legacy: '', syllables: 0 };
+
+      if (options.srtMode) {
+        const lines = input.split(/\r?\n/);
+        let totalSyllables = 0;
+        const modernLines = [];
+        const legacyLines = [];
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (/^\d+$/.test(trimmed) || /^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}/.test(trimmed)) {
+            modernLines.push(line);
+            legacyLines.push(line);
+          } else {
+            const res = convertTeluguLineWithPua(line, options);
+            totalSyllables += res.syllables;
+            modernLines.push(res.modern);
+            legacyLines.push(res.legacy);
+          }
+        }
+        return {
+          modern: modernLines.join('\n'),
+          legacy: legacyLines.join('\n'),
+          syllables: totalSyllables
+        };
+      }
+
+      return convertTeluguLineWithPua(input, options);
+    }
+
+    // =========================================================
+    // 3. State, Storage & UI Helpers
+    // =========================================================
+    const STORAGE_KEY_HISTORY = 'andhra_unicode_converter_history_v1';
+    const STORAGE_KEY_THEME = 'andhra_unicode_converter_theme_v1';
+    const STORAGE_KEY_ACCENT = 'andhra_unicode_converter_accent_v1';
+    let historyItems = [];
+    let lastModernRaw = '';
+    let lastLegacyRaw = '';
+
+    const UNICODE_TO_CP1252_BYTE = {
+      0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84,
+      0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88,
+      0x2030: 0x89, 0x0160: 0x8A, 0x2039: 0x8B, 0x0152: 0x8C,
+      0x017D: 0x8E, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93,
+      0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97,
+      0x02DC: 0x98, 0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B,
+      0x0153: 0x9C, 0x017E: 0x9E, 0x0178: 0x9F
+    };
+
+    function encodeCp1252Bytes(str) {
+      const bytes = [];
+      for (const ch of str) {
+        const cp = ch.codePointAt(0);
+        if (cp <= 0xFF) {
+          bytes.push(cp);
+        } else if (UNICODE_TO_CP1252_BYTE[cp] !== undefined) {
+          bytes.push(UNICODE_TO_CP1252_BYTE[cp]);
+        } else {
+          bytes.push(0x3F);
+        }
+      }
+      return new Uint8Array(bytes);
+    }
+
+    function buildRtfContent(str) {
+      let body = '';
+      for (const ch of str) {
+        if (ch === '\n') { body += '\\par\n'; continue; }
+        if (ch === '\\' || ch === '{' || ch === '}') { body += '\\' + ch; continue; }
+        const cp = ch.codePointAt(0);
+        const b = cp <= 0xFF ? cp : (UNICODE_TO_CP1252_BYTE[cp] !== undefined ? UNICODE_TO_CP1252_BYTE[cp] : null);
+        if (b !== null) {
+          if (b >= 0x80) body += "\\'" + b.toString(16).padStart(2, '0');
+          else body += ch;
+        } else {
+          body += '\\u' + cp + '?';
+        }
+      }
+      return '{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\fnil\\fcharset0 Anu;}}\\f0\\fs28 ' + body + '}';
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+      toast.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 2400);
+    }
+
+    function copyToClipboard(text, label = 'Output') {
+      if (!text || text === 'Converted Anu/Non-Unicode output will appear here...') {
+        showToast('Nothing to copy yet.', 'error');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${label} copied to clipboard!`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard!`);
+      } catch (e) {
+        showToast('Copy failed. Please select and copy manually.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================
+    // 4. DOM Bindings & App Logic
+    // =========================================================
+    const els = {
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      themeIcon: document.getElementById('themeIcon'),
+      themeLabel: document.getElementById('themeLabel'),
+      customColorPicker: document.getElementById('customColorPicker'),
+      viewConverter: document.getElementById('viewConverter'),
+      viewMapping: document.getElementById('viewMapping'),
+      viewGuide: document.getElementById('viewGuide'),
+      mappingSearch: document.getElementById('mappingSearch'),
+      mappingGrid: document.getElementById('mappingGrid'),
+      toggleBibleBtn: document.getElementById('toggleBibleBtn'),
+      toggleEventBtn: document.getElementById('toggleEventBtn'),
+      biblePanel: document.getElementById('biblePanel'),
+      eventPanel: document.getElementById('eventPanel'),
+      bibleBook: document.getElementById('bibleBook'),
+      bibleChapter: document.getElementById('bibleChapter'),
+      bibleFromVerse: document.getElementById('bibleFromVerse'),
+      bibleToVerse: document.getElementById('bibleToVerse'),
+      loadBibleBtn: document.getElementById('loadBibleBtn'),
+      eventDate: document.getElementById('eventDate'),
+      eventTime: document.getElementById('eventTime'),
+      eventSuffix: document.getElementById('eventSuffix'),
+      eventLongForm: document.getElementById('eventLongForm'),
+      eventToDate: document.getElementById('eventToDate'),
+      eventToTime: document.getElementById('eventToTime'),
+      eventToSuffix: document.getElementById('eventToSuffix'),
+      insertTimeBtn: document.getElementById('insertTimeBtn'),
+      insertEventBtn: document.getElementById('insertEventBtn'),
+      srtModeCheck: document.getElementById('srtModeCheck'),
+      unicodeInput: document.getElementById('unicodeInput'),
+      charCount: document.getElementById('charCount'),
+      syllableCount: document.getElementById('syllableCount'),
+      fontSizeSlider: document.getElementById('fontSizeSlider'),
+      pasteBtn: document.getElementById('pasteBtn'),
+      sampleTextBtn: document.getElementById('sampleTextBtn'),
+      clearInputBtn: document.getElementById('clearInputBtn'),
+      replaceSpacesCheck: document.getElementById('replaceSpacesCheck'),
+      clickTapCopyCheck: document.getElementById('clickTapCopyCheck'),
+      autoCopyPasteCheck: document.getElementById('autoCopyPasteCheck'),
+      legacyAppsCheck: document.getElementById('legacyAppsCheck'),
+      altRaVatthuCheck: document.getElementById('altRaVatthuCheck'),
+      raInfoBtn: document.getElementById('raInfoBtn'),
+      raInfoBox: document.getElementById('raInfoBox'),
+      convertBtn: document.getElementById('convertBtn'),
+      modernOutput: document.getElementById('modernOutput'),
+      legacyOutputCard: document.getElementById('legacyOutputCard'),
+      legacyOutput: document.getElementById('legacyOutput'),
+      copyModernBtn: document.getElementById('copyModernBtn'),
+      copyLegacyBtn: document.getElementById('copyLegacyBtn'),
+      historyList: document.getElementById('historyList'),
+      historyCountBadge: document.getElementById('historyCountBadge'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn')
+    };
+
+    function getOptions() {
+      const verEl = document.querySelector('input[name="anuVersion"]:checked');
+      return {
+        anuVersion: verEl ? verEl.value : 'anu7',
+        replaceSpaces: els.replaceSpacesCheck.checked,
+        altRaVatthu: els.altRaVatthuCheck.checked,
+        forLegacyApps: els.legacyAppsCheck.checked,
+        srtMode: els.srtModeCheck.checked
+      };
+    }
+
+    function runConversion(saveToHistory = false, autoCopy = false) {
+      const input = els.unicodeInput.value;
+      els.charCount.textContent = `Characters: ${input.length} / 25000`;
+
+      if (!input.trim()) {
+        els.modernOutput.textContent = 'Converted Anu/Non-Unicode output will appear here...';
+        els.legacyOutput.textContent = '';
+        els.syllableCount.textContent = 'Syllables parsed: 0';
+        return;
+      }
+
+      const result = convertText(input, getOptions());
+      lastModernRaw = result.modern;
+      lastLegacyRaw = result.legacy;
+      els.modernOutput.textContent = result.modern;
+      els.legacyOutput.textContent = result.legacy;
+      els.syllableCount.textContent = `Syllables parsed: ${result.syllables}`;
+
+      if (saveToHistory) addToHistory(input, result.modern);
+      if (autoCopy) copyToClipboard(result.modern, 'Modern Output');
+    }
+
+    // Accent & Theme Handling
+    function applyAccent(hex) {
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-hover', hex);
+      document.documentElement.style.setProperty('--accent-soft', hex + '1f');
+      els.customColorPicker.value = hex;
+      safeSetStorage(STORAGE_KEY_ACCENT, hex);
+      document.querySelectorAll('.accent-dot').forEach((dot) => {
+        const active = dot.getAttribute('data-accent').toLowerCase() === hex.toLowerCase();
+        dot.classList.toggle('ring-2', active);
+        dot.classList.toggle('ring-offset-1', active);
+      });
+    }
+
+    document.querySelectorAll('.accent-dot').forEach((dot) => {
+      dot.addEventListener('click', () => applyAccent(dot.getAttribute('data-accent')));
+    });
+    els.customColorPicker.addEventListener('input', (e) => applyAccent(e.target.value));
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      els.themeIcon.textContent = isDark ? '☀️' : '🌙';
+      els.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      safeSetStorage(STORAGE_KEY_THEME, theme);
+    }
+
+    els.themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // View Switching
+    function switchView(viewName) {
+      els.viewConverter.classList.toggle('hidden', viewName !== 'converter');
+      els.viewMapping.classList.toggle('hidden', viewName !== 'mapping');
+      els.viewGuide.classList.toggle('hidden', viewName !== 'guide');
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-view') === viewName;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-slate-700', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('font-semibold', active);
+      });
+      document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+        const active = btn.getAttribute('data-view') === viewName;
+        btn.classList.toggle('bg-slate-200', active);
+        btn.classList.toggle('dark:bg-slate-800', active);
+        btn.classList.toggle('font-semibold', active);
+      });
+    }
+
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+    });
+
+    // Mapping Reference Grid
+    function renderMappingGrid(filter = '') {
+      const tbl = ANU_TABLES.anu7;
+      const entries = [
+        ...Object.entries(tbl.letters).map(([u, a]) => ({ u, a, t: 'Letter/Sign' })),
+        ...Object.entries(tbl.ligatures).map(([u, a]) => ({ u, a, t: 'Ligature' })),
+        ...Object.entries(tbl.vattu).map(([u, a]) => ({ u, a, t: 'Vattu' })),
+        ...Object.entries(tbl.syllables).slice(0, 60).map(([u, a]) => ({ u, a, t: 'Syllable' }))
+      ];
+      const q = filter.trim();
+      const filtered = q ? entries.filter((e) => e.u.includes(q) || e.a.includes(q) || e.t.toLowerCase().includes(q.toLowerCase())) : entries;
+      els.mappingGrid.innerHTML = filtered.map((e) => `
+        <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between">
+          <div>
+            <span class="font-telugu text-lg font-semibold">${e.u}</span>
+            <span class="block text-[10px] text-slate-400">${e.t}</span>
+          </div>
+          <span class="output-box text-sm font-bold px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${escapeHtml(e.a)}</span>
+        </div>
+      `).join('');
+    }
+    els.mappingSearch.addEventListener('input', (e) => renderMappingGrid(e.target.value));
+
+    // Helper Panels Toggle
+    els.toggleBibleBtn.addEventListener('click', () => {
+      els.biblePanel.classList.toggle('hidden');
+      if (!els.biblePanel.classList.contains('hidden')) els.eventPanel.classList.add('hidden');
+    });
+    els.toggleEventBtn.addEventListener('click', () => {
+      els.eventPanel.classList.toggle('hidden');
+      if (!els.eventPanel.classList.contains('hidden')) els.biblePanel.classList.add('hidden');
+    });
+    els.raInfoBtn.addEventListener('click', () => {
+      els.raInfoBox.classList.toggle('hidden');
+    });
+
+    // Bible Selectors Population
+    function initBibleSelectors() {
+      const books = Object.keys(BIBLE_VERSES);
+      els.bibleBook.innerHTML = books.map((b) => `<option value="${b}">${b}</option>`).join('');
+      updateBibleChapters();
+    }
+    function updateBibleChapters() {
+      const book = els.bibleBook.value;
+      const chapters = Object.keys(BIBLE_VERSES[book] || {});
+      els.bibleChapter.innerHTML = chapters.map((c) => `<option value="${c}">${c}</option>`).join('');
+      updateBibleVerses();
+    }
+    function updateBibleVerses() {
+      const book = els.bibleBook.value;
+      const chap = els.bibleChapter.value;
+      const verses = Object.keys((BIBLE_VERSES[book] && BIBLE_VERSES[book][chap]) || {});
+      const opts = verses.map((v) => `<option value="${v}">${v}</option>`).join('');
+      els.bibleFromVerse.innerHTML = opts;
+      els.bibleToVerse.innerHTML = `<option value="">--</option>` + opts;
+    }
+    els.bibleBook.addEventListener('change', updateBibleChapters);
+    els.bibleChapter.addEventListener('change', updateBibleVerses);
+
+    els.loadBibleBtn.addEventListener('click', () => {
+      const book = els.bibleBook.value;
+      const chap = els.bibleChapter.value;
+      const fromV = Number(els.bibleFromVerse.value);
+      const toV = els.bibleToVerse.value ? Number(els.bibleToVerse.value) : fromV;
+      const chapObj = (BIBLE_VERSES[book] && BIBLE_VERSES[book][chap]) || {};
+
+      const collected = [];
+      for (let v = Math.min(fromV, toV); v <= Math.max(fromV, toV); v++) {
+        if (chapObj[String(v)]) collected.push(`${v}. ${chapObj[String(v)]}`);
+      }
+      if (!collected.length) {
+        showToast('No verse found for selection.', 'error');
+        return;
+      }
+      const refLabel = fromV === toV ? `${book.split(' ')[0]} ${chap}:${fromV}` : `${book.split(' ')[0]} ${chap}:${Math.min(fromV, toV)}-${Math.max(fromV, toV)}`;
+      els.unicodeInput.value = `${collected.join('\n')}\n— ${refLabel}`;
+      runConversion(true, true);
+    });
+
+    // Event Date & Time Formatting
+    function formatTeluguTime(timeStr) {
+      if (!timeStr) return '';
+      const [hStr, mStr] = timeStr.split(':');
+      const h = parseInt(hStr, 10);
+      const m = parseInt(mStr, 10);
+      let period = 'ఉదయం';
+      if (h >= 12 && h < 16) period = 'మధ్యాహ్నం';
+      else if (h >= 16 && h < 20) period = 'సాయంత్రం';
+      else if (h >= 20 || h < 4) period = 'రాత్రి';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${period} ${h12}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatTeluguDate(dateStr, longForm) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (longForm) return `${y} ${TELUGU_MONTHS[m - 1]} ${d}, ${TELUGU_DAYS[dt.getDay()]}`;
+      return `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`;
+    }
+
+    function appendToInput(snippet) {
+      const current = els.unicodeInput.value;
+      els.unicodeInput.value = current ? `${current}\n${snippet}` : snippet;
+      runConversion(false, false);
+      showToast('Inserted into input!');
+    }
+
+    els.insertTimeBtn.addEventListener('click', () => {
+      if (!els.eventTime.value) {
+        showToast('Please select a time first.', 'error');
+        return;
+      }
+      const t = formatTeluguTime(els.eventTime.value);
+      const sfx = els.eventSuffix.value ? ` ${els.eventSuffix.value}` : '';
+      appendToInput(`${t}${sfx}`);
+    });
+
+    els.insertEventBtn.addEventListener('click', () => {
+      if (!els.eventDate.value) {
+        showToast('Please select a start date.', 'error');
+        return;
+      }
+      const longForm = els.eventLongForm.checked;
+      let str = formatTeluguDate(els.eventDate.value, longForm);
+      if (els.eventTime.value) str += ` ${formatTeluguTime(els.eventTime.value)}`;
+      if (els.eventSuffix.value) str += ` ${els.eventSuffix.value}`;
+
+      if (els.eventToDate.value || els.eventToTime.value) {
+        const parts = [];
+        if (els.eventToDate.value) parts.push(formatTeluguDate(els.eventToDate.value, longForm));
+        if (els.eventToTime.value) parts.push(formatTeluguTime(els.eventToTime.value));
+        if (els.eventToSuffix.value) parts.push(els.eventToSuffix.value);
+        str += ` - ${parts.join(' ')}`;
+      }
+      appendToInput(str);
+    });
+
+    // Input & Settings Events
+    els.unicodeInput.addEventListener('input', () => runConversion(false, false));
+    els.unicodeInput.addEventListener('paste', () => {
+      setTimeout(() => runConversion(true, els.autoCopyPasteCheck.checked), 20);
+    });
+
+    els.fontSizeSlider.addEventListener('input', (e) => {
+      const sz = `${e.target.value}px`;
+      els.unicodeInput.style.fontSize = sz;
+      els.modernOutput.style.fontSize = sz;
+      els.legacyOutput.style.fontSize = sz;
+    });
+
+    els.pasteBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            els.unicodeInput.value = text;
+            runConversion(true, els.autoCopyPasteCheck.checked);
+            return;
+          }
+        }
+        showToast('Use Ctrl+V / Cmd+V in the input box.', 'info');
+      } catch (e) {
+        showToast('Use Ctrl+V / Cmd+V in the input box.', 'info');
+      }
+    });
+
+    [els.replaceSpacesCheck, els.altRaVatthuCheck, els.srtModeCheck].forEach((el) => {
+      el.addEventListener('change', () => runConversion(false, false));
+    });
+    document.querySelectorAll('input[name="anuVersion"]').forEach((el) => {
+      el.addEventListener('change', () => runConversion(false, false));
+    });
+
+    els.legacyAppsCheck.addEventListener('change', () => {
+      els.legacyOutputCard.classList.toggle('hidden', !els.legacyAppsCheck.checked);
+      runConversion(false, false);
+    });
+
+    function handleConvertClick() {
+      if (!els.unicodeInput.value.trim()) {
+        showToast('Please enter Telugu Unicode text first.', 'error');
+        return;
+      }
+      runConversion(true, true);
+    }
+    els.convertBtn.addEventListener('click', handleConvertClick);
+    document.getElementById('mobileConvertBtn').addEventListener('click', handleConvertClick);
+    document.getElementById('mobileCopyBtn').addEventListener('click', () => copyToClipboard(lastModernRaw, 'Modern Output'));
+
+    els.sampleTextBtn.addEventListener('click', () => {
+      els.unicodeInput.value = 'తెలుగు భాష ఎంతో మధురమైనది.\nశ్రీరామ నవమి శుభాకాంక్షలు — ప్రగతి, ఆరాధన మరియు జ్ఞానం!';
+      runConversion(true, false);
+      showToast('Sample Telugu text loaded.');
+    });
+
+    els.clearInputBtn.addEventListener('click', () => {
+      els.unicodeInput.value = '';
+      runConversion(false, false);
+    });
+
+    // Output Copy & Download Events
+    els.copyModernBtn.addEventListener('click', () => copyToClipboard(lastModernRaw, 'Modern Output'));
+    els.modernOutput.addEventListener('click', () => {
+      if (els.clickTapCopyCheck.checked) copyToClipboard(lastModernRaw, 'Modern Output');
+    });
+
+    els.copyLegacyBtn.addEventListener('click', () => copyToClipboard(lastLegacyRaw, 'Legacy Output'));
+    els.legacyOutput.addEventListener('click', () => {
+      if (els.clickTapCopyCheck.checked) copyToClipboard(lastLegacyRaw, 'Legacy Output');
+    });
+
+    document.getElementById('downloadRtfBtn').addEventListener('click', () => {
+      if (!lastModernRaw) { showToast('Nothing to export yet.', 'error'); return; }
+      const rtf = buildRtfContent(lastLegacyRaw);
+      downloadBlob(new Blob([rtf], { type: 'application/rtf' }), 'telugu-anu-output.rtf');
+      showToast('Downloaded ANSI RTF (preserves all glyphs)!');
+    });
+
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      if (!lastModernRaw) { showToast('Nothing to export yet.', 'error'); return; }
+      const bytes = encodeCp1252Bytes(lastLegacyRaw);
+      downloadBlob(new Blob([bytes], { type: 'text/plain' }), 'telugu-anu-ansi.txt');
+      showToast('Downloaded ANSI Windows-1252 .txt!');
+    });
+
+    // History Management
+    function loadHistory() {
+      const raw = safeGetStorage(STORAGE_KEY_HISTORY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) historyItems = parsed;
+        } catch (e) { historyItems = []; }
+      }
+      renderHistory();
+    }
+
+    function addToHistory(input, output) {
+      const trimmed = input.trim();
+      if (!trimmed) return;
+      if (historyItems.length > 0 && historyItems[0].input === trimmed) return;
+
+      historyItems.unshift({
+        id: Date.now(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        input: trimmed,
+        output
+      });
+      if (historyItems.length > 15) historyItems = historyItems.slice(0, 15);
+      safeSetStorage(STORAGE_KEY_HISTORY, JSON.stringify(historyItems));
+      renderHistory();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHistory() {
+      els.historyCountBadge.textContent = String(historyItems.length);
+      if (!historyItems.length) {
+        els.historyList.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400 py-3">No history yet. Start converting!</p>';
+        return;
+      }
+      els.historyList.innerHTML = historyItems.map((item) => `
+        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${item.time}</div>
+            <p class="font-telugu text-sm truncate text-slate-800 dark:text-slate-200">${escapeHtml(item.input)}</p>
+            <p class="output-box text-xs truncate text-slate-500 dark:text-slate-400">${escapeHtml(item.output)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-action="restore" data-id="${item.id}" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Restore</button>
+            <button data-action="copy" data-id="${item.id}" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium badge-accent hover:opacity-90 transition">Copy</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    els.historyList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.getAttribute('data-id'));
+      const item = historyItems.find((h) => h.id === id);
+      if (!item) return;
+
+      if (btn.getAttribute('data-action') === 'restore') {
+        els.unicodeInput.value = item.input;
+        runConversion(false, false);
+        showToast('Restored from history!');
+      } else if (btn.getAttribute('data-action') === 'copy') {
+        copyToClipboard(item.output, 'History Output');
+      }
+    });
+
+    els.clearHistoryBtn.addEventListener('click', () => {
+      historyItems = [];
+      safeSetStorage(STORAGE_KEY_HISTORY, '[]');
+      renderHistory();
+      showToast('History cleared.');
+    });
+
+    // Initialize
+    (function init() {
+      applyTheme(safeGetStorage(STORAGE_KEY_THEME) || 'light');
+      applyAccent(safeGetStorage(STORAGE_KEY_ACCENT) || '#4f46e5');
+      els.eventDate.value = new Date().toISOString().split('T')[0];
+      initBibleSelectors();
+      renderMappingGrid();
+      loadHistory();
+    })();
+  </script>
+</body>
+</html>

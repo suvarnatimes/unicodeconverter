@@ -1,0 +1,142 @@
+name: Build & Publish Multi-Device Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag version (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-desktop:
+    name: Build Desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prepare web assets for Electron
+        shell: bash
+        run: |
+          mkdir -p desktop/www
+          cp -r web/* desktop/www/
+
+      - name: Install & Build Desktop App
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build
+
+      - name: Upload Desktop Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Generate Android Project & Build APK
+        working-directory: mobile
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Telugu-Anu-Converter-Android.apk
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: Telugu-Anu-Converter-Android.apk
+
+  build-web:
+    name: Package Web / PWA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Zip Web App
+        run: |
+          cd web
+          zip -r ../Telugu-Anu-Converter-Web-PWA.zip .
+
+      - name: Upload Web ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-pwa
+          path: Telugu-Anu-Converter-Web-PWA.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-desktop, build-android, build-web]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Determine Release Tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "TAG=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "TAG=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create GitHub Release with All Device Downloads
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.TAG }}
+          name: "Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
+          generate_release_notes: true
+          body: |
+            ### Download for Your Device
+            - **Android:** `Telugu-Anu-Converter-Android.apk`
+            - **Windows:** `Telugu-Anu-Converter-Windows-*.exe`
+            - **macOS:** `Telugu-Anu-Converter-macOS-*.dmg`
+            - **Linux:** `Telugu-Anu-Converter-Linux-*.AppImage` / `.deb`
+            - **Web / PWA:** `Telugu-Anu-Converter-Web-PWA.zip`
+          files: release-assets/*
