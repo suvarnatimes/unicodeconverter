@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "AltarVision Telugu Anu Converter",
-  "short_name": "AltarVision Anu",
-  "description": "Built by AltarVision — Convert Telugu Unicode text to Anu 7, Anu 6, PUA, and Legacy Windows-1252 formats.",
+  "name": "AltarVision Friendly Fonts",
+  "short_name": "AltarVision Fonts",
+  "description": "Built by AltarVision — Download 102 direct-typing Telugu Unicode Friendly Fonts and convert Telugu Unicode text to Anu 7, Anu 6, PUA, and Legacy Windows-1252 formats.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#312e81",
   "theme_color": "#4f46e5",
   "icons": [
     {

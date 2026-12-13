@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="author" content="Suvarna Raju Arjilli — AltarVision" />
-  <title>AltarVision — Telugu Unicode to NonUnicode Converter</title>
+  <title>AltarVision Friendly Fonts — Direct Unicode Telugu Fonts &amp; Converter</title>
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -44,6 +44,76 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .fonts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .font-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .dark .font-card {
+      border-color: #1e293b;
+      background-color: #020617;
+    }
+    .font-card:hover {
+      border-color: var(--accent);
+    }
+    .font-preview-box {
+      min-height: 3.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .dark .font-preview-box {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    .cat-pill {
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dark .cat-pill {
+      border-color: #334155;
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+    .cat-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .nav-tab {
+      white-space: nowrap;
+    }
+    .fonts-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      .fonts-controls-grid {
+        grid-template-columns: 5fr 4fr 3fr;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -51,12 +121,10 @@
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="h-10 px-2 rounded-xl bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-sm">
-          <img src="./altarvision-logo.png" alt="AltarVision Logo" class="h-7 w-auto object-contain" />
-        </div>
+        <img src="./altarvision-logo.png" alt="AltarVision Friendly Fonts Logo" class="h-10 w-10 rounded-xl shrink-0 shadow-sm object-cover" />
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">AltarVision Telugu Anu Converter</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Built by AltarVision • Telugu Unicode → Anu / Legacy DTP</p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">AltarVision Friendly Fonts</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Built by AltarVision • Direct Unicode Telugu Fonts &amp; DTP Converter</p>
         </div>
       </div>
 
@@ -64,6 +132,9 @@
       <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
         <button id="tabConverter" data-view="converter" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
           Converter
+        </button>
+        <button id="tabFonts" data-view="fonts" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+          Friendly Fonts (102)
         </button>
         <button id="tabMapping" data-view="mapping" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
           Mapping Table
@@ -94,6 +165,7 @@
     <!-- Mobile View Tabs -->
     <div class="md:hidden flex items-center gap-1 px-4 pb-2">
       <button data-view="converter" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Converter</button>
+      <button data-view="fonts" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">Fonts (102)</button>
       <button data-view="mapping" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">Mapping</button>
       <button data-view="guide" type="button" class="nav-tab-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400">Guide</button>
     </div>
@@ -102,6 +174,19 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-24 sm:pb-6 space-y-6">
     <!-- VIEW 1: CONVERTER -->
     <div id="viewConverter" class="space-y-6">
+      <!-- Friendly Fonts Callout Banner -->
+      <section class="bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-800/70 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold badge-accent shrink-0">NEW • DIRECT TYPING</span>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            Install our <strong>102 recreated Unicode Telugu fonts</strong> and type Telugu directly from your keyboard — no copy-paste conversion needed!
+          </p>
+        </div>
+        <button id="openFontsBannerBtn" type="button" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-semibold shadow-sm shrink-0 transition">
+          Browse &amp; Download Fonts →
+        </button>
+      </section>
+
       <!-- Quick Helper Toolbar -->
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -392,7 +477,70 @@
       </section>
     </div>
 
-    <!-- VIEW 2: MAPPING TABLE -->
+    <!-- VIEW 2: FRIENDLY FONTS (102 DIRECT UNICODE FONTS) -->
+    <div id="viewFonts" class="hidden space-y-5">
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">AltarVision Friendly Fonts — Direct Unicode Telugu</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Recreated with built-in OpenType Telugu shaping. Install any font and type Telugu directly from your keyboard in Word, Photoshop, Premiere Pro, CorelDRAW, and mobile apps.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadFilteredZipBtn" type="button" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span>📦</span>
+              <span id="downloadZipLabel">Download Pack (.zip)</span>
+            </button>
+            <a href="https://github.com/suvarnatimes/unicodeconverter/releases" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+              GitHub Releases ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="fontCategoryPills">
+          <button data-cat="all" type="button" class="cat-pill active">All Fonts (102)</button>
+          <button data-cat="telugu" type="button" class="cat-pill">Telugu Standard (71)</button>
+          <button data-cat="calligraphy" type="button" class="cat-pill">Calligraphy &amp; Brush (14)</button>
+          <button data-cat="numbers" type="button" class="cat-pill">Telugu Numbers (2)</button>
+          <button data-cat="dingbats" type="button" class="cat-pill">Borders &amp; Dingbats (15)</button>
+        </div>
+
+        <!-- Search & Live Preview Controls -->
+        <div class="fonts-controls-grid">
+          <div>
+            <label for="fontPreviewInput" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Live Telugu Preview Text</label>
+            <div class="flex items-center gap-2">
+              <input id="fontPreviewInput" type="text" value="తెలుగు భాష ఎంతో మధురమైనది — శ్రీరామ నవమి శుభాకాంక్షలు!" class="font-telugu w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="useConverterTextBtn" type="button" title="Copy text from Converter input" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shrink-0 transition">
+                From Input
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="fontSearchInput" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Search Font Name</label>
+            <input id="fontSearchInput" type="text" placeholder="e.g. Pragathi, Aaradhana, Anupama, Bapu..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex flex-col justify-end">
+            <label class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 mb-1">
+              <span>Preview Size</span>
+              <span id="fontPreviewSizeVal">22px</span>
+            </label>
+            <input id="fontPreviewSizeSlider" type="range" min="16" max="36" value="22" class="w-full accent-indigo-600" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-800">
+          <span id="fontCountStatus">Showing 102 fonts</span>
+          <span>Install tip: Windows (Right-click → Install) • macOS (Double-click → Install Font) • Linux (~/.local/share/fonts)</span>
+        </div>
+
+        <div id="fontsGrid" class="fonts-grid"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: MAPPING TABLE -->
     <div id="viewMapping" class="hidden space-y-5">
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -406,32 +554,41 @@
       </section>
     </div>
 
-    <!-- VIEW 3: HOW TO USE GUIDE -->
+    <!-- VIEW 4: HOW TO USE GUIDE -->
     <div id="viewGuide" class="hidden space-y-5">
       <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Step-by-Step: Using the AltarVision Converter</h2>
-          <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800">
-            <img src="./altarvision-logo.png" alt="AltarVision" class="h-5 w-auto object-contain" />
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">How to Use AltarVision Friendly Fonts</h2>
+          <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">
+            <img src="./altarvision-logo.png" alt="AltarVision" class="h-5 w-5 rounded object-cover" />
             <span>Built by AltarVision • Dev: Suvarna Raju Arjilli</span>
           </span>
         </div>
-        <ol class="list-decimal list-inside space-y-2.5">
-          <li><strong>Input Your Unicode Text:</strong> Type Telugu using Google Input Tools or Gboard, or paste existing Unicode text. You can also load a Telugu Bible verse or insert formatted event dates and times.</li>
-          <li><strong>Choose Optional Settings:</strong> Enable <em>Replace spaces</em> to prevent mid-word breaks when resizing text frames. Toggle <em>Alternative Ra vatthu (Type 02)</em> for right-to-left Ra-vatthu fonts (Aaradhana, Amrutha, Bapu, Chandra Script, etc.). Enable <em>For Legacy Apps</em> if you are pasting into PageMaker 7.0.</li>
-          <li><strong>Convert &amp; Copy:</strong> Click <strong>Convert &amp; Copy</strong> (or paste with Auto-Copy enabled), then paste into Photoshop, Premiere Pro, CorelDRAW, or Word and apply your installed Anu font.</li>
-        </ol>
+        <div class="space-y-3">
+          <h3 class="font-semibold text-slate-900 dark:text-white">Option 1: Direct Telugu Typing (Recommended — Friendly Fonts)</h3>
+          <ol class="list-decimal list-inside space-y-2">
+            <li>Open the <strong>Friendly Fonts (102)</strong> tab and preview any font live with your Telugu text.</li>
+            <li>Download an individual <code>.ttf</code> font or click <strong>Download Pack (.zip)</strong> to get all 102 fonts (also available on the <a href="https://github.com/suvarnatimes/unicodeconverter/releases" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent);">GitHub Releases</a> page).</li>
+            <li>Install the <code>AV ...</code> font(s) on your device, pick the font in Word, Photoshop, Premiere Pro, CorelDRAW, or mobile design apps, and type Telugu directly from your Telugu keyboard!</li>
+          </ol>
+        </div>
+        <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <h3 class="font-semibold text-slate-900 dark:text-white">Option 2: Legacy Anu / Non-Unicode Converter</h3>
+          <ol class="list-decimal list-inside space-y-2">
+            <li><strong>Input Your Unicode Text:</strong> Type Telugu using Google Input Tools or Gboard, or load a Telugu Bible verse / event date.</li>
+            <li><strong>Choose Settings:</strong> Toggle <em>Replace spaces</em>, <em>Alternative Ra vatthu (Type 02)</em> for legacy RTL fonts, or <em>For Legacy Apps</em> for PageMaker 7.0.</li>
+            <li><strong>Convert &amp; Copy:</strong> Click <strong>Convert &amp; Copy</strong> or export lossless <code>.RTF</code> / <code>.TXT</code> for legacy Anu installations.</li>
+          </ol>
+        </div>
       </section>
     </div>
 
     <footer class="pt-2 pb-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
       <div class="flex items-center gap-2.5">
-        <span class="px-2 py-1 rounded-lg bg-white border border-slate-200 dark:border-slate-700 inline-flex items-center">
-          <img src="./altarvision-logo.png" alt="AltarVision" class="h-5 w-auto object-contain" />
-        </span>
+        <img src="./altarvision-logo.png" alt="AltarVision" class="h-6 w-6 rounded-md object-cover shadow-sm" />
         <span>Built by <strong class="text-slate-700 dark:text-slate-200">AltarVision</strong> • Developed by <strong class="text-slate-700 dark:text-slate-200">Suvarna Raju Arjilli</strong></span>
       </div>
-      <span>AltarVision Telugu Unicode → Anu 7 / Anu 6 / Legacy DTP Converter</span>
+      <span>AltarVision Friendly Fonts • 102 Direct Unicode Telugu Fonts &amp; DTP Converter</span>
     </footer>
   </main>
 
@@ -449,6 +606,7 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <script src="./fonts/manifest.js"></script>
   <script>
     // =========================================================
     // 1. Grounded Data: Telugu Bible Verses & Telugu Date/Time
@@ -942,8 +1100,20 @@
       themeLabel: document.getElementById('themeLabel'),
       customColorPicker: document.getElementById('customColorPicker'),
       viewConverter: document.getElementById('viewConverter'),
+      viewFonts: document.getElementById('viewFonts'),
       viewMapping: document.getElementById('viewMapping'),
       viewGuide: document.getElementById('viewGuide'),
+      openFontsBannerBtn: document.getElementById('openFontsBannerBtn'),
+      fontsGrid: document.getElementById('fontsGrid'),
+      fontCategoryPills: document.getElementById('fontCategoryPills'),
+      fontSearchInput: document.getElementById('fontSearchInput'),
+      fontPreviewInput: document.getElementById('fontPreviewInput'),
+      useConverterTextBtn: document.getElementById('useConverterTextBtn'),
+      fontPreviewSizeSlider: document.getElementById('fontPreviewSizeSlider'),
+      fontPreviewSizeVal: document.getElementById('fontPreviewSizeVal'),
+      fontCountStatus: document.getElementById('fontCountStatus'),
+      downloadFilteredZipBtn: document.getElementById('downloadFilteredZipBtn'),
+      downloadZipLabel: document.getElementById('downloadZipLabel'),
       mappingSearch: document.getElementById('mappingSearch'),
       mappingGrid: document.getElementById('mappingGrid'),
       toggleBibleBtn: document.getElementById('toggleBibleBtn'),
@@ -1075,6 +1245,7 @@
     // View Switching
     function switchView(viewName) {
       els.viewConverter.classList.toggle('hidden', viewName !== 'converter');
+      els.viewFonts.classList.toggle('hidden', viewName !== 'fonts');
       els.viewMapping.classList.toggle('hidden', viewName !== 'mapping');
       els.viewGuide.classList.toggle('hidden', viewName !== 'guide');
 
@@ -1091,11 +1262,318 @@
         btn.classList.toggle('dark:bg-slate-800', active);
         btn.classList.toggle('font-semibold', active);
       });
+      if (viewName === 'fonts' && !fontsRenderedOnce) {
+        renderFontsGrid();
+      }
     }
 
     document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
     });
+    if (els.openFontsBannerBtn) {
+      els.openFontsBannerBtn.addEventListener('click', () => switchView('fonts'));
+    }
+
+    // =========================================================
+    // 5. Friendly Fonts Library, Live Preview & ZIP Downloader
+    // =========================================================
+    let currentFontCategory = 'all';
+    let fontsRenderedOnce = false;
+    const loadedFontFaces = new Set();
+    let fontObserver = null;
+
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const data = entry.data;
+        const crc = crc32(data);
+        const size = data.length;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+        localChunks.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralChunks.push(ch);
+
+        offset += lh.length + size;
+      }
+
+      const centralLen = centralChunks.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralLen, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localChunks, ...centralChunks, eocd], { type: 'application/zip' });
+    }
+
+    function getFilteredFonts() {
+      const list = Array.isArray(window.FRIENDLY_FONTS) ? window.FRIENDLY_FONTS : [];
+      const q = (els.fontSearchInput ? els.fontSearchInput.value : '').trim().toLowerCase();
+      return list.filter((f) => {
+        const catOk = currentFontCategory === 'all' || f.category === currentFontCategory;
+        const qOk = !q || f.name.toLowerCase().includes(q) || f.originalName.toLowerCase().includes(q) || f.file.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+    }
+
+    async function ensureFontLoaded(fontObj, previewEl) {
+      const faceName = 'AVFF_' + fontObj.file.replace(/[^A-Za-z0-9]/g, '_');
+      if (previewEl) previewEl.style.fontFamily = `'${faceName}', 'Noto Sans Telugu', sans-serif`;
+      if (loadedFontFaces.has(faceName)) return;
+      loadedFontFaces.add(faceName);
+      try {
+        const ff = new FontFace(faceName, `url('./fonts/${fontObj.file}')`);
+        const loaded = await ff.load();
+        document.fonts.add(loaded);
+      } catch (e) {}
+    }
+
+    function getCategoryLabel(fontObj) {
+      if (fontObj.category === 'calligraphy') return 'Calligraphy / Script';
+      if (fontObj.category === 'telugu') return 'Telugu Unicode';
+      if (fontObj.category === 'numbers') return 'Telugu Numbers';
+      return 'Borders & Dingbats';
+    }
+
+    function getDefaultPreviewForFont(fontObj, userPreview) {
+      if (fontObj.category === 'numbers') return '౦ ౧ ౨ ౩ ౪ ౫ ౬ ౭ ౮ ౯  •  0123456789';
+      if (fontObj.category === 'dingbats') return 'A B C D E F G H I J a b c d e 1 2 3';
+      return userPreview || 'తెలుగు భాష ఎంతో మధురమైనది — శ్రీరామ నవమి శుభాకాంక్షలు!';
+    }
+
+    function renderFontsGrid() {
+      fontsRenderedOnce = true;
+      const filtered = getFilteredFonts();
+      const total = Array.isArray(window.FRIENDLY_FONTS) ? window.FRIENDLY_FONTS.length : 0;
+      els.fontCountStatus.textContent = `Showing ${filtered.length} of ${total} fonts`;
+      els.downloadZipLabel.textContent = `Download ${filtered.length === total ? 'All ' + total : filtered.length} Fonts (.zip)`;
+
+      const previewText = els.fontPreviewInput.value.trim();
+      const previewSize = els.fontPreviewSizeSlider.value + 'px';
+
+      if (fontObserver) fontObserver.disconnect();
+      if (!filtered.length) {
+        els.fontsGrid.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400 py-6">No matching fonts found.</p>';
+        return;
+      }
+
+      els.fontsGrid.innerHTML = filtered.map((f) => {
+        const kb = Math.max(1, Math.round(f.size / 1024));
+        const faceName = 'AVFF_' + f.file.replace(/[^A-Za-z0-9]/g, '_');
+        const txt = escapeHtml(getDefaultPreviewForFont(f, previewText));
+        return `
+          <div class="font-card" data-font-file="${escapeHtml(f.file)}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(f.name)}</h3>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-medium badge-accent">${getCategoryLabel(f)}</span>
+              </div>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 shrink-0">${kb} KB</span>
+            </div>
+            <div class="font-preview-box text-slate-900 dark:text-slate-100" style="font-size: ${previewSize}; font-family: '${faceName}', 'Noto Sans Telugu', sans-serif;" data-preview-cat="${f.category}">${txt}</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(f.file)}</span>
+              <button type="button" data-download-font="${escapeHtml(f.file)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent shadow-sm shrink-0 transition">
+                Download .TTF
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const byFile = Object.fromEntries(filtered.map((f) => [f.file, f]));
+      if ('IntersectionObserver' in window) {
+        fontObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const file = entry.target.getAttribute('data-font-file');
+            const fObj = byFile[file];
+            if (fObj) ensureFontLoaded(fObj, entry.target.querySelector('.font-preview-box'));
+            fontObserver.unobserve(entry.target);
+          }
+        }, { rootMargin: '200px' });
+        els.fontsGrid.querySelectorAll('.font-card').forEach((card) => fontObserver.observe(card));
+      } else {
+        filtered.slice(0, 20).forEach((fObj) => ensureFontLoaded(fObj));
+      }
+    }
+
+    async function downloadSingleFont(fileName) {
+      try {
+        const resp = await fetch(`./fonts/${fileName}`);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const blob = await resp.blob();
+        downloadBlob(new Blob([blob], { type: 'font/ttf' }), fileName);
+        showToast(`Downloading ${fileName}...`);
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = `./fonts/${fileName}`;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Downloading ${fileName}...`);
+      }
+    }
+
+    async function downloadFilteredFontsZip() {
+      const filtered = getFilteredFonts();
+      if (!filtered.length) {
+        showToast('No fonts selected to package.', 'error');
+        return;
+      }
+      const btn = els.downloadFilteredZipBtn;
+      btn.disabled = true;
+      const origLabel = els.downloadZipLabel.textContent;
+      try {
+        const entries = [];
+        for (let i = 0; i < filtered.length; i++) {
+          const f = filtered[i];
+          els.downloadZipLabel.textContent = `Packaging ${i + 1}/${filtered.length}...`;
+          const resp = await fetch(`./fonts/${f.file}`);
+          if (!resp.ok) throw new Error(`Failed loading ${f.file}`);
+          const buf = new Uint8Array(await resp.arrayBuffer());
+          entries.push({ name: `AltarVision-Friendly-Fonts/${f.file}`, data: buf });
+        }
+        const readmeTxt = new TextEncoder().encode(
+          'AltarVision Friendly Fonts — Direct Unicode Telugu OpenType Fonts\n' +
+          'Built by AltarVision • Developed by Suvarna Raju Arjilli\n\n' +
+          'How to Install:\n' +
+          '- Windows: Select all .ttf files -> Right-click -> Install (or Install for all users)\n' +
+          '- macOS: Double-click any .ttf (or drag into Font Book)\n' +
+          '- Linux: Copy .ttf files to ~/.local/share/fonts/ and run fc-cache -fv\n\n' +
+          'Once installed, select any "AV ..." font in Word, Photoshop, Premiere Pro, or CorelDRAW and type Telugu directly from your keyboard!\n'
+        );
+        entries.push({ name: 'AltarVision-Friendly-Fonts/README-INSTALL.txt', data: readmeTxt });
+        const zipBlob = buildZipBlob(entries);
+        const packName = currentFontCategory === 'all'
+          ? 'AltarVision-Friendly-Fonts-All-102.zip'
+          : `AltarVision-Friendly-Fonts-${currentFontCategory}.zip`;
+        downloadBlob(zipBlob, packName);
+        showToast(`Downloaded ${packName} (${filtered.length} fonts)!`);
+      } catch (e) {
+        showToast('Could not bundle ZIP: ' + (e.message || e), 'error');
+      } finally {
+        btn.disabled = false;
+        els.downloadZipLabel.textContent = origLabel;
+      }
+    }
+
+    if (els.fontCategoryPills) {
+      els.fontCategoryPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        currentFontCategory = btn.getAttribute('data-cat');
+        els.fontCategoryPills.querySelectorAll('.cat-pill').forEach((p) => {
+          p.classList.toggle('active', p === btn);
+        });
+        renderFontsGrid();
+      });
+    }
+    if (els.fontSearchInput) {
+      els.fontSearchInput.addEventListener('input', () => renderFontsGrid());
+    }
+    if (els.fontPreviewInput) {
+      els.fontPreviewInput.addEventListener('input', () => {
+        const txt = els.fontPreviewInput.value.trim() || 'తెలుగు భాష ఎంతో మధురమైనది — శ్రీరామ నవమి శుభాకాంక్షలు!';
+        els.fontsGrid.querySelectorAll('.font-preview-box').forEach((box) => {
+          const cat = box.getAttribute('data-preview-cat');
+          if (cat !== 'numbers' && cat !== 'dingbats') box.textContent = txt;
+        });
+      });
+    }
+    if (els.useConverterTextBtn) {
+      els.useConverterTextBtn.addEventListener('click', () => {
+        const v = els.unicodeInput.value.trim();
+        if (!v) {
+          showToast('Converter input is empty.', 'error');
+          return;
+        }
+        els.fontPreviewInput.value = v.slice(0, 120);
+        els.fontPreviewInput.dispatchEvent(new Event('input'));
+      });
+    }
+    if (els.fontPreviewSizeSlider) {
+      els.fontPreviewSizeSlider.addEventListener('input', (e) => {
+        const sz = e.target.value + 'px';
+        els.fontPreviewSizeVal.textContent = sz;
+        els.fontsGrid.querySelectorAll('.font-preview-box').forEach((box) => {
+          box.style.fontSize = sz;
+        });
+      });
+    }
+    if (els.fontsGrid) {
+      els.fontsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-download-font]');
+        if (!btn) return;
+        downloadSingleFont(btn.getAttribute('data-download-font'));
+      });
+    }
+    if (els.downloadFilteredZipBtn) {
+      els.downloadFilteredZipBtn.addEventListener('click', downloadFilteredFontsZip);
+    }
 
     // Mapping Reference Grid
     function formatGlyphPreview(raw) {
@@ -1448,6 +1926,7 @@
       initBibleSelectors();
       renderMappingGrid();
       loadHistory();
+      if (location.hash === '#fonts') switchView('fonts');
     })();
   </script>
   <script>

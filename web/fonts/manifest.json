@@ -1,0 +1,920 @@
+[
+  {
+    "file": "AV_Abhilasha.ttf",
+    "source": "ABHILASH.TTF",
+    "name": "AV Abhilasha",
+    "originalName": "Abhilasha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 125656
+  },
+  {
+    "file": "AV_Ajantha.ttf",
+    "source": "AJANTHA_.TTF",
+    "name": "AV Ajantha",
+    "originalName": "Ajantha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 167136
+  },
+  {
+    "file": "AV_Akshara.ttf",
+    "source": "AKSHARA_.TTF",
+    "name": "AV Akshara",
+    "originalName": "Akshara",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 174648
+  },
+  {
+    "file": "AV_Anjali.ttf",
+    "source": "ANJALI__.TTF",
+    "name": "AV Anjali",
+    "originalName": "Anjali",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117164
+  },
+  {
+    "file": "AV_AnupamaBold.ttf",
+    "source": "ANUPB___.TTF",
+    "name": "AV Anupama Bold",
+    "originalName": "Anupama Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 119332
+  },
+  {
+    "file": "AV_AnupamaExtraBold.ttf",
+    "source": "ANUPEB__.TTF",
+    "name": "AV Anupama Extra Bold",
+    "originalName": "Anupama Extra Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 119924
+  },
+  {
+    "file": "AV_AnupamaMedium.ttf",
+    "source": "ANUPM___.TTF",
+    "name": "AV Anupama Medium",
+    "originalName": "Anupama Medium",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120864
+  },
+  {
+    "file": "AV_AnupamaThin.ttf",
+    "source": "ANUPT___.TTF",
+    "name": "AV Anupama Thin",
+    "originalName": "Anupama Thin",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118528
+  },
+  {
+    "file": "AV_Anusha.ttf",
+    "source": "ANUSHA__.TTF",
+    "name": "AV Anusha",
+    "originalName": "Anusha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 140856
+  },
+  {
+    "file": "AV_Apoorva.ttf",
+    "source": "APOORVA_.TTF",
+    "name": "AV Apoorva",
+    "originalName": "Apoorva",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 166636
+  },
+  {
+    "file": "AV_Ashwini.ttf",
+    "source": "ASHWINI_.TTF",
+    "name": "AV Ashwini",
+    "originalName": "Ashwini",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118472
+  },
+  {
+    "file": "AV_Avanthi.ttf",
+    "source": "AVANTHI_.TTF",
+    "name": "AV Avanthi",
+    "originalName": "Avanthi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118472
+  },
+  {
+    "file": "AV_Bharghava.ttf",
+    "source": "BHARGHAV.TTF",
+    "name": "AV Bharghava",
+    "originalName": "Bharghava",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 482616
+  },
+  {
+    "file": "AV_Bhavya.ttf",
+    "source": "BHAVYA__.TTF",
+    "name": "AV Bhavya",
+    "originalName": "Bhavya",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 134748
+  },
+  {
+    "file": "AV_Brahma.ttf",
+    "source": "BRAHMA__.TTF",
+    "name": "AV Brahma",
+    "originalName": "Brahma",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 116280
+  },
+  {
+    "file": "AV_Charitha.ttf",
+    "source": "CHARITHA.TTF",
+    "name": "AV Charitha",
+    "originalName": "Charitha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 106276
+  },
+  {
+    "file": "AV_Deepika.ttf",
+    "source": "DEEPIKA_.TTF",
+    "name": "AV Deepika",
+    "originalName": "Deepika",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120476
+  },
+  {
+    "file": "AV_Dharani.ttf",
+    "source": "DHARANI_.TTF",
+    "name": "AV Dharani",
+    "originalName": "Dharani",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118644
+  },
+  {
+    "file": "AV_Geetha.ttf",
+    "source": "GEETHA__.TTF",
+    "name": "AV Geetha",
+    "originalName": "Geetha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 107724
+  },
+  {
+    "file": "AV_GowthamiBlack.ttf",
+    "source": "GOWTBL__.TTF",
+    "name": "AV Gowthami Black",
+    "originalName": "Gowthami Black",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118376
+  },
+  {
+    "file": "AV_GowthamiBold.ttf",
+    "source": "GOWTB___.TTF",
+    "name": "AV Gowthami Bold",
+    "originalName": "Gowthami Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117764
+  },
+  {
+    "file": "AV_GowthamiExtraBold.ttf",
+    "source": "GOWTEB__.TTF",
+    "name": "AV Gowthami Extra Bold",
+    "originalName": "Gowthami Extra Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118136
+  },
+  {
+    "file": "AV_GowthamiMedium.ttf",
+    "source": "GOWTM___.TTF",
+    "name": "AV Gowthami Medium",
+    "originalName": "Gowthami Medium",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120440
+  },
+  {
+    "file": "AV_GowthamiNarrow.ttf",
+    "source": "GOWTN___.TTF",
+    "name": "AV Gowthami Narrow",
+    "originalName": "Gowthami Narrow",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120060
+  },
+  {
+    "file": "AV_GowthamiThin.ttf",
+    "source": "GOWTT___.TTF",
+    "name": "AV Gowthami Thin",
+    "originalName": "Gowthami Thin",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118812
+  },
+  {
+    "file": "AV_Harsha.ttf",
+    "source": "HARSHA__.TTF",
+    "name": "AV Harsha",
+    "originalName": "Harsha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 143900
+  },
+  {
+    "file": "AV_Hiranya.ttf",
+    "source": "HIRANYA_.TTF",
+    "name": "AV Hiranya",
+    "originalName": "Hiranya",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 220300
+  },
+  {
+    "file": "AV_Jyothi.ttf",
+    "source": "JYOTHI__.TTF",
+    "name": "AV Jyothi",
+    "originalName": "Jyothi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 127316
+  },
+  {
+    "file": "AV_Kalaanjali.ttf",
+    "source": "KALAANJA.TTF",
+    "name": "AV Kalaanjali",
+    "originalName": "Kalaanjali",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 141780
+  },
+  {
+    "file": "AV_KeerthiFont.ttf",
+    "source": "KEERF___.TTF",
+    "name": "AV Keerthi Font",
+    "originalName": "Keerthi Font",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 130660
+  },
+  {
+    "file": "AV_Kranthi.ttf",
+    "source": "KRANTHI_.TTF",
+    "name": "AV Kranthi",
+    "originalName": "Kranthi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120764
+  },
+  {
+    "file": "AV_MeenaScript.ttf",
+    "source": "MEENS___.TTF",
+    "name": "AV Meena Script",
+    "originalName": "Meena Script",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 131804
+  },
+  {
+    "file": "AV_Mohini.ttf",
+    "source": "MOHINI__.TTF",
+    "name": "AV Mohini",
+    "originalName": "Mohini",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 411112
+  },
+  {
+    "file": "AV_Natyamayuri.ttf",
+    "source": "NATYAMAY.TTF",
+    "name": "AV Natyamayuri",
+    "originalName": "Natyamayuri",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 124448
+  },
+  {
+    "file": "AV_Neelima.ttf",
+    "source": "NEELIMA_.TTF",
+    "name": "AV Neelima",
+    "originalName": "Neelima",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 114232
+  },
+  {
+    "file": "AV_Padmini.ttf",
+    "source": "PADMINI_.TTF",
+    "name": "AV Padmini",
+    "originalName": "Padmini",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 146108
+  },
+  {
+    "file": "AV_PallaviBold.ttf",
+    "source": "PALLB___.TTF",
+    "name": "AV Pallavi Bold",
+    "originalName": "Pallavi Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118128
+  },
+  {
+    "file": "AV_PallaviMedium.ttf",
+    "source": "PALLM___.TTF",
+    "name": "AV Pallavi Medium",
+    "originalName": "Pallavi Medium",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 122784
+  },
+  {
+    "file": "AV_PallaviThin.ttf",
+    "source": "PALLT___.TTF",
+    "name": "AV Pallavi Thin",
+    "originalName": "Pallavi Thin",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 123688
+  },
+  {
+    "file": "AV_Prabhava.ttf",
+    "source": "PRABHAVA.TTF",
+    "name": "AV Prabhava",
+    "originalName": "Prabhava",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 116488
+  },
+  {
+    "file": "AV_Pragathi.ttf",
+    "source": "PRAGATHI.TTF",
+    "name": "AV Pragathi",
+    "originalName": "Pragathi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 121364
+  },
+  {
+    "file": "AV_PragathiItalic.ttf",
+    "source": "PRAGI___.TTF",
+    "name": "AV Pragathi Italic",
+    "originalName": "Pragathi Italic",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 103732
+  },
+  {
+    "file": "AV_PragathiNarrow.ttf",
+    "source": "PRAGN___.TTF",
+    "name": "AV Pragathi Narrow",
+    "originalName": "Pragathi Narrow",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118300
+  },
+  {
+    "file": "AV_PragathiSpecial.ttf",
+    "source": "PRAGS___.TTF",
+    "name": "AV Pragathi Special",
+    "originalName": "Pragathi Special",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 110268
+  },
+  {
+    "file": "AV_Praveena.ttf",
+    "source": "PRAVEENA.TTF",
+    "name": "AV Praveena",
+    "originalName": "Praveena",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 125468
+  },
+  {
+    "file": "AV_Preethi.ttf",
+    "source": "PREETHI_.TTF",
+    "name": "AV Preethi",
+    "originalName": "Preethi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120524
+  },
+  {
+    "file": "AV_Pridhvi.ttf",
+    "source": "PRIDHVI_.TTF",
+    "name": "AV Pridhvi",
+    "originalName": "Pridhvi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117624
+  },
+  {
+    "file": "AV_Priyaanka.ttf",
+    "source": "PRIYAANK.TTF",
+    "name": "AV Priyaanka",
+    "originalName": "Priyaanka",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 119004
+  },
+  {
+    "file": "AV_PriyaankaBold.ttf",
+    "source": "PRIYB___.TTF",
+    "name": "AV Priyaanka Bold",
+    "originalName": "Priyaanka Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118728
+  },
+  {
+    "file": "AV_Rachana.ttf",
+    "source": "RACHANA_.TTF",
+    "name": "AV Rachana",
+    "originalName": "Rachana",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 115648
+  },
+  {
+    "file": "AV_RachanaBold.ttf",
+    "source": "RACHB___.TTF",
+    "name": "AV Rachana Bold",
+    "originalName": "Rachana Bold",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117264
+  },
+  {
+    "file": "AV_Ravali.ttf",
+    "source": "RAVALI__.TTF",
+    "name": "AV Ravali",
+    "originalName": "Ravali",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117616
+  },
+  {
+    "file": "AV_Reshma.ttf",
+    "source": "RESHMA__.TTF",
+    "name": "AV Reshma",
+    "originalName": "Reshma",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 112920
+  },
+  {
+    "file": "AV_Rohini.ttf",
+    "source": "ROHINI__.TTF",
+    "name": "AV Rohini",
+    "originalName": "Rohini",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 113084
+  },
+  {
+    "file": "AV_Saagari.ttf",
+    "source": "SAAGARI_.TTF",
+    "name": "AV Saagari",
+    "originalName": "Saagari",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 125372
+  },
+  {
+    "file": "AV_Sanghavi.ttf",
+    "source": "SANGHAVI.TTF",
+    "name": "AV Sanghavi",
+    "originalName": "Sanghavi",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 126872
+  },
+  {
+    "file": "AV_Sowmya.ttf",
+    "source": "SOWMYA__.TTF",
+    "name": "AV Sowmya",
+    "originalName": "Sowmya",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 133688
+  },
+  {
+    "file": "AV_Sravya.ttf",
+    "source": "SRAVYA__.TTF",
+    "name": "AV Sravya",
+    "originalName": "Sravya",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 115796
+  },
+  {
+    "file": "AV_Srujana.ttf",
+    "source": "SRUJANA_.TTF",
+    "name": "AV Srujana",
+    "originalName": "Srujana",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 109956
+  },
+  {
+    "file": "AV_Suchithra.ttf",
+    "source": "SUCHITHR.TTF",
+    "name": "AV Suchithra",
+    "originalName": "Suchithra",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 118916
+  },
+  {
+    "file": "AV_Sujatha.ttf",
+    "source": "SUJATHA_.TTF",
+    "name": "AV Sujatha",
+    "originalName": "Sujatha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 117768
+  },
+  {
+    "file": "AV_Suneetha.ttf",
+    "source": "SUNEETHA.TTF",
+    "name": "AV Suneetha",
+    "originalName": "Suneetha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 110716
+  },
+  {
+    "file": "AV_Supriya.ttf",
+    "source": "SUPRIYA_.TTF",
+    "name": "AV Supriya",
+    "originalName": "Supriya",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 120892
+  },
+  {
+    "file": "AV_Tejafont.ttf",
+    "source": "TEJAFONT.TTF",
+    "name": "AV Tejafont",
+    "originalName": "Tejafont",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 121800
+  },
+  {
+    "file": "AV_Thripura.ttf",
+    "source": "THRIPURA.TTF",
+    "name": "AV Thripura",
+    "originalName": "Thripura",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 126668
+  },
+  {
+    "file": "AV_Udayam.ttf",
+    "source": "UDAYAM__.TTF",
+    "name": "AV Udayam",
+    "originalName": "Udayam",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 111736
+  },
+  {
+    "file": "AV_Vaibhav.ttf",
+    "source": "VAIBHAV_.TTF",
+    "name": "AV Vaibhav",
+    "originalName": "Vaibhav",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 197940
+  },
+  {
+    "file": "AV_Vasantha.ttf",
+    "source": "VASANTHA.TTF",
+    "name": "AV Vasantha",
+    "originalName": "Vasantha",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 151620
+  },
+  {
+    "file": "AV_Vasundhara.ttf",
+    "source": "VASUNDHA.TTF",
+    "name": "AV Vasundhara",
+    "originalName": "Vasundhara",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 142772
+  },
+  {
+    "file": "AV_Veenaa.ttf",
+    "source": "VEENAA__.TTF",
+    "name": "AV Veenaa",
+    "originalName": "Veenaa",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 113944
+  },
+  {
+    "file": "AV_Vikaas.ttf",
+    "source": "VIKAAS__.TTF",
+    "name": "AV Vikaas",
+    "originalName": "Vikaas",
+    "category": "telugu",
+    "raType": "ltr",
+    "size": 116036
+  },
+  {
+    "file": "AV_Aaradhana.ttf",
+    "source": "AARADHAN.TTF",
+    "name": "AV Aaradhana",
+    "originalName": "Aaradhana",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 131560
+  },
+  {
+    "file": "AV_Amrutha.ttf",
+    "source": "AMRUTHA_.TTF",
+    "name": "AV Amrutha",
+    "originalName": "Amrutha",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 132292
+  },
+  {
+    "file": "AV_BapuBold.ttf",
+    "source": "BAPUBOLD.TTF",
+    "name": "AV Bapu Bold",
+    "originalName": "Bapu Bold",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 119360
+  },
+  {
+    "file": "AV_BapuBrush.ttf",
+    "source": "BAPUB___.TTF",
+    "name": "AV Bapu Brush",
+    "originalName": "Bapu Brush",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 114404
+  },
+  {
+    "file": "AV_BapuScript.ttf",
+    "source": "BAPUS___.TTF",
+    "name": "AV Bapu Script",
+    "originalName": "Bapu Script",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 116660
+  },
+  {
+    "file": "AV_BrahmaScript.ttf",
+    "source": "BRAHS___.TTF",
+    "name": "AV Brahma Script",
+    "originalName": "Brahma Script",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 121396
+  },
+  {
+    "file": "AV_ChandraScript.ttf",
+    "source": "CHANS___.TTF",
+    "name": "AV Chandra Script",
+    "originalName": "Chandra Script",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 123800
+  },
+  {
+    "file": "AV_Kusuma.ttf",
+    "source": "KUSUMA__.TTF",
+    "name": "AV Kusuma",
+    "originalName": "Kusuma",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 111600
+  },
+  {
+    "file": "AV_Maanasa.ttf",
+    "source": "MAANASA_.TTF",
+    "name": "AV Maanasa",
+    "originalName": "Maanasa",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 142648
+  },
+  {
+    "file": "AV_Madhubala.ttf",
+    "source": "MADHUBAL.TTF",
+    "name": "AV Madhubala",
+    "originalName": "Madhubala",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 338700
+  },
+  {
+    "file": "AV_RamanaBrush.ttf",
+    "source": "RAMAB___.TTF",
+    "name": "AV Ramana Brush",
+    "originalName": "Ramana Brush",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 116592
+  },
+  {
+    "file": "AV_RamanaScript.ttf",
+    "source": "RAMAS___.TTF",
+    "name": "AV Ramana Script",
+    "originalName": "Ramana Script",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 124248
+  },
+  {
+    "file": "AV_RamanaScriptMedium.ttf",
+    "source": "RAMASM__.TTF",
+    "name": "AV Ramana Script Medium",
+    "originalName": "Ramana Script Medium",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 125140
+  },
+  {
+    "file": "AV_Subhadra.ttf",
+    "source": "SUBHADRA.TTF",
+    "name": "AV Subhadra",
+    "originalName": "Subhadra",
+    "category": "calligraphy",
+    "raType": "rtl",
+    "size": 112564
+  },
+  {
+    "file": "AV_TeluguNumbersBold.ttf",
+    "source": "TELUNB__.TTF",
+    "name": "AV Telugu Numbers Bold",
+    "originalName": "Telugu Numbers Bold",
+    "category": "numbers",
+    "raType": null,
+    "size": 12208
+  },
+  {
+    "file": "AV_TeluguNumbersThin.ttf",
+    "source": "TELUNT__.TTF",
+    "name": "AV Telugu Numbers Thin",
+    "originalName": "Telugu Numbers Thin",
+    "category": "numbers",
+    "raType": null,
+    "size": 12216
+  },
+  {
+    "file": "AV_AnuSubhalekhaOne.ttf",
+    "source": "ANUSO___.TTF",
+    "name": "AV Anu Subhalekha One",
+    "originalName": "Anu Subhalekha One",
+    "category": "dingbats",
+    "raType": null,
+    "size": 132640
+  },
+  {
+    "file": "AV_AnuSubhalekhaTwo.ttf",
+    "source": "ANUST___.TTF",
+    "name": "AV Anu Subhalekha Two",
+    "originalName": "Anu Subhalekha Two",
+    "category": "dingbats",
+    "raType": null,
+    "size": 105652
+  },
+  {
+    "file": "AV_DingbitsEight.ttf",
+    "source": "DINEIGHT.TTF",
+    "name": "AV Dingbits Eight",
+    "originalName": "Dingbits Eight",
+    "category": "dingbats",
+    "raType": null,
+    "size": 61940
+  },
+  {
+    "file": "AV_DingbitsEleven.ttf",
+    "source": "DINELEVE.TTF",
+    "name": "AV Dingbits Eleven",
+    "originalName": "Dingbits Eleven",
+    "category": "dingbats",
+    "raType": null,
+    "size": 56008
+  },
+  {
+    "file": "AV_DingbitsFive.ttf",
+    "source": "DINFIVE_.TTF",
+    "name": "AV Dingbits Five",
+    "originalName": "Dingbits Five",
+    "category": "dingbats",
+    "raType": null,
+    "size": 59012
+  },
+  {
+    "file": "AV_DingbitsFour.ttf",
+    "source": "DINFOUR_.TTF",
+    "name": "AV Dingbits Four",
+    "originalName": "Dingbits Four",
+    "category": "dingbats",
+    "raType": null,
+    "size": 70000
+  },
+  {
+    "file": "AV_DingbitsNine.ttf",
+    "source": "DINNINE_.TTF",
+    "name": "AV Dingbits Nine",
+    "originalName": "Dingbits Nine",
+    "category": "dingbats",
+    "raType": null,
+    "size": 61900
+  },
+  {
+    "file": "AV_DingbitsOne.ttf",
+    "source": "DINONE__.TTF",
+    "name": "AV Dingbits One",
+    "originalName": "Dingbits One",
+    "category": "dingbats",
+    "raType": null,
+    "size": 105576
+  },
+  {
+    "file": "AV_DingbitsSeven.ttf",
+    "source": "DINSEVEN.TTF",
+    "name": "AV Dingbits Seven",
+    "originalName": "Dingbits Seven",
+    "category": "dingbats",
+    "raType": null,
+    "size": 33012
+  },
+  {
+    "file": "AV_DingbitsSix.ttf",
+    "source": "DINSIX__.TTF",
+    "name": "AV Dingbits Six",
+    "originalName": "Dingbits Six",
+    "category": "dingbats",
+    "raType": null,
+    "size": 89596
+  },
+  {
+    "file": "AV_DingbitsTen.ttf",
+    "source": "DINTEN__.TTF",
+    "name": "AV Dingbits Ten",
+    "originalName": "Dingbits Ten",
+    "category": "dingbats",
+    "raType": null,
+    "size": 60860
+  },
+  {
+    "file": "AV_DingbitsThirteen.ttf",
+    "source": "DINTHIRT.TTF",
+    "name": "AV Dingbits Thirteen",
+    "originalName": "Dingbits Thirteen",
+    "category": "dingbats",
+    "raType": null,
+    "size": 20172
+  },
+  {
+    "file": "AV_DingbitsThree.ttf",
+    "source": "DINTHREE.TTF",
+    "name": "AV Dingbits Three",
+    "originalName": "Dingbits Three",
+    "category": "dingbats",
+    "raType": null,
+    "size": 94020
+  },
+  {
+    "file": "AV_DingbitsTwelve.ttf",
+    "source": "DINTWELV.TTF",
+    "name": "AV Dingbits Twelve",
+    "originalName": "Dingbits Twelve",
+    "category": "dingbats",
+    "raType": null,
+    "size": 54188
+  },
+  {
+    "file": "AV_DingbitsTwo.ttf",
+    "source": "DINTWO__.TTF",
+    "name": "AV Dingbits Two",
+    "originalName": "Dingbits Two",
+    "category": "dingbats",
+    "raType": null,
+    "size": 113240
+  }
+]

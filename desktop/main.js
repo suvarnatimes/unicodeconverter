@@ -1,32 +1,70 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, protocol, net, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { pathToFileURL } = require('url');
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true
+    }
+  }
+]);
+
+function getRootDir() {
+  const bundled = path.join(__dirname, 'www');
+  const dev = path.join(__dirname, '..', 'web');
+  return fs.existsSync(path.join(bundled, 'index.html')) ? bundled : dev;
+}
 
 function createWindow() {
-  const bundledIcon = path.join(__dirname, 'www', 'icon-512.png');
-  const devIcon = path.join(__dirname, '..', 'web', 'icon-512.png');
+  const rootDir = getRootDir();
+  const iconPath = path.join(rootDir, 'icon-512.png');
   const win = new BrowserWindow({
-    width: 1200,
-    height: 820,
+    width: 1240,
+    height: 840,
     minWidth: 380,
     minHeight: 600,
-    title: 'AltarVision — Telugu Unicode to NonUnicode Converter',
-    icon: fs.existsSync(bundledIcon) ? bundledIcon : devIcon,
+    title: 'AltarVision Friendly Fonts',
+    icon: iconPath,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false
     }
   });
   win.setMenuBarVisibility(false);
-  const bundledHtml = path.join(__dirname, 'www', 'index.html');
-  const devHtml = path.join(__dirname, '..', 'web', 'index.html');
-  win.loadFile(fs.existsSync(bundledHtml) ? bundledHtml : devHtml);
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) {
+      shell.openExternal(url);
+    }
+    return { action: 'deny' };
+  });
+  win.loadURL('app://altarvision/index.html');
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  const rootDir = getRootDir();
+  protocol.handle('app', (request) => {
+    const reqUrl = new URL(request.url);
+    let relPath = decodeURIComponent(reqUrl.pathname).replace(/^\/+/, '');
+    if (!relPath || relPath.endsWith('/')) relPath += 'index.html';
+    const target = path.normalize(path.join(rootDir, relPath));
+    if (!target.startsWith(rootDir)) {
+      return new Response('Forbidden', { status: 403 });
+    }
+    return net.fetch(pathToFileURL(target).toString());
+  });
+  createWindow();
+});
+
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+
 app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });

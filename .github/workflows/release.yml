@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release tag version (e.g. v1.1.0)'
+        description: 'Release tag version (e.g. v2.0.0)'
         required: true
-        default: 'v1.1.0'
+        default: 'v2.0.0'
 
 permissions:
   contents: write
@@ -96,17 +96,23 @@ jobs:
           for dir in res-icons/mipmap-*; do
             cp "$dir"/*.png "android/app/src/main/res/$(basename "$dir")/"
           done
+          cat << 'XML' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#312E81</color>
+          </resources>
+          XML
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../AltarVision-Telugu-Anu-Converter-Android.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../../AltarVision-Friendly-Fonts-Android.apk
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
           if-no-files-found: error
-          path: AltarVision-Telugu-Anu-Converter-Android.apk
+          path: AltarVision-Friendly-Fonts-Android.apk
 
   build-web:
     name: Package Web / PWA
@@ -118,18 +124,62 @@ jobs:
       - name: Zip Web App
         run: |
           cd web
-          zip -r ../AltarVision-Telugu-Anu-Converter-Web-PWA.zip .
+          zip -r ../AltarVision-Friendly-Fonts-Web-PWA.zip .
 
       - name: Upload Web ZIP
         uses: actions/upload-artifact@v4
         with:
           name: web-pwa
           if-no-files-found: error
-          path: AltarVision-Telugu-Anu-Converter-Web-PWA.zip
+          path: AltarVision-Friendly-Fonts-Web-PWA.zip
+
+  package-fonts:
+    name: Package Direct Unicode Friendly Fonts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create Font Packs (All 102, Telugu 85, Extras 17)
+        run: |
+          python3 - << 'PY'
+          import json, os, zipfile
+
+          fonts_dir = 'web/fonts'
+          manifest = json.load(open(os.path.join(fonts_dir, 'manifest.json')))
+          readme = (
+              "AltarVision Friendly Fonts — Direct Unicode Telugu OpenType Fonts\n"
+              "Built by AltarVision • Developed by Suvarna Raju Arjilli\n\n"
+              "How to Install:\n"
+              "- Windows: Select all .ttf files -> Right-click -> Install (or Install for all users)\n"
+              "- macOS: Double-click any .ttf (or drag all into Font Book)\n"
+              "- Linux: Copy .ttf files to ~/.local/share/fonts/ and run fc-cache -fv\n\n"
+              "Once installed, select any 'AV ...' font in Word, Photoshop, Premiere Pro, or CorelDRAW\n"
+              "and type Telugu directly from your Telugu keyboard — no conversion needed!\n"
+          )
+
+          def write_pack(zip_name, items):
+              with zipfile.ZipFile(zip_name, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+                  zf.writestr('AltarVision-Friendly-Fonts/README-INSTALL.txt', readme)
+                  for item in items:
+                      zf.write(os.path.join(fonts_dir, item['file']), f"AltarVision-Friendly-Fonts/{item['file']}")
+
+          write_pack('AltarVision-Friendly-Fonts-All-102-TTF.zip', manifest)
+          write_pack('AltarVision-Friendly-Fonts-Telugu-85-TTF.zip', [m for m in manifest if m['category'] in ('telugu', 'calligraphy')])
+          write_pack('AltarVision-Friendly-Fonts-Extras-17-TTF.zip', [m for m in manifest if m['category'] in ('numbers', 'dingbats')])
+          PY
+          ls -lh AltarVision-Friendly-Fonts-*.zip
+
+      - name: Upload Font Packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-fonts-packs
+          if-no-files-found: error
+          path: AltarVision-Friendly-Fonts-*-TTF.zip
 
   publish-release:
     name: Publish GitHub Release
-    needs: [build-desktop, build-android, build-web]
+    needs: [build-desktop, build-android, build-web, package-fonts]
     runs-on: ubuntu-latest
     steps:
       - name: Download all build artifacts
@@ -150,22 +200,27 @@ jobs:
             echo "TAG=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
           fi
 
-      - name: Create GitHub Release with All Device Downloads
+      - name: Create GitHub Release with All Device & Font Downloads
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.TAG }}
-          name: "AltarVision Telugu Anu Converter ${{ steps.tag.outputs.TAG }}"
+          name: "AltarVision Friendly Fonts ${{ steps.tag.outputs.TAG }}"
           generate_release_notes: true
           body: |
             Built by **AltarVision** • Developed by **Suvarna Raju Arjilli**
 
-            ### Download & Install for Your Device
-            - **Android:** `AltarVision-Telugu-Anu-Converter-Android.apk` (Direct APK install)
-            - **Windows Installer:** `AltarVision-Telugu-Anu-Converter-Windows-Setup-x64.exe`
-            - **Windows Portable:** `AltarVision-Telugu-Anu-Converter-Windows-Portable-x64.exe`
-            - **macOS (Apple Silicon):** `AltarVision-Telugu-Anu-Converter-macOS-arm64.dmg`
-            - **macOS (Intel):** `AltarVision-Telugu-Anu-Converter-macOS-x64.dmg`
-            - **Linux (AppImage):** `AltarVision-Telugu-Anu-Converter-Linux-x86_64.AppImage`
-            - **Linux (Debian / Ubuntu):** `AltarVision-Telugu-Anu-Converter-Linux-amd64.deb`
-            - **Web / PWA (Offline / iOS Add to Home Screen):** `AltarVision-Telugu-Anu-Converter-Web-PWA.zip`
+            ### Direct Unicode Telugu Font Packs (Install & Type Telugu Directly!)
+            - **All 102 Fonts Pack:** `AltarVision-Friendly-Fonts-All-102-TTF.zip` (85 Telugu Unicode + 2 Telugu Numbers + 15 Borders & Dingbats)
+            - **85 Telugu Unicode Fonts Only:** `AltarVision-Friendly-Fonts-Telugu-85-TTF.zip`
+            - **17 Numbers, Borders & Dingbats:** `AltarVision-Friendly-Fonts-Extras-17-TTF.zip`
+
+            ### Download & Install App for Your Device
+            - **Android:** `AltarVision-Friendly-Fonts-Android.apk` (Direct APK install)
+            - **Windows Installer:** `AltarVision-Friendly-Fonts-Windows-Setup-x64.exe`
+            - **Windows Portable:** `AltarVision-Friendly-Fonts-Windows-Portable-x64.exe`
+            - **macOS (Apple Silicon):** `AltarVision-Friendly-Fonts-macOS-arm64.dmg`
+            - **macOS (Intel):** `AltarVision-Friendly-Fonts-macOS-x64.dmg`
+            - **Linux (AppImage):** `AltarVision-Friendly-Fonts-Linux-x86_64.AppImage`
+            - **Linux (Debian / Ubuntu):** `AltarVision-Friendly-Fonts-Linux-amd64.deb`
+            - **Web / PWA (Offline / iOS Add to Home Screen):** `AltarVision-Friendly-Fonts-Web-PWA.zip`
           files: release-assets/*

@@ -1,7 +1,7 @@
 {
-  "name": "telugu-anu-converter-mobile",
-  "version": "1.1.0",
-  "description": "AltarVision Telugu Unicode to NonUnicode Mobile App (Android & iOS)",
+  "name": "altarvision-friendly-fonts-mobile",
+  "version": "2.0.0",
+  "description": "AltarVision Friendly Fonts Mobile App (Android & iOS)",
   "author": "Suvarna Raju Arjilli (AltarVision)",
   "scripts": {
     "init-android": "npx cap add android && npx cap sync android",
